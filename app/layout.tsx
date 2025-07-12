@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { MapProvider } from "@/contexts/MapContext";
 import { HotelProvider } from "@/contexts/HotelContext";
+import { StreamingContextProvider } from "@/contexts/StreamingContext";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -31,7 +32,9 @@ export default function RootLayout({
       >
         <MapProvider>
           <HotelProvider>
-            {children}
+            <StreamingContextProvider>
+              {children}
+            </StreamingContextProvider>
           </HotelProvider>
         </MapProvider>
       </body>

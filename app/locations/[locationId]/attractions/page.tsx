@@ -84,7 +84,7 @@ export default function AttractionsPage({ params }) {
               <p className="text-orange-600 mt-1">Select attractions you'd like to visit</p>
             </div>
             <Link 
-              href={`/locations/${params.locationId}`}
+              href={`/locations`}
               className="text-orange-600 hover:text-orange-700 font-medium"
             >
               ← Back to Location

@@ -8,6 +8,8 @@ import DraggableTextarea from "@/components/DraggableTextArea";
 import { Activity, Attraction } from "@prisma/client";
 import ActivityCard from "@/components/ActivityCard";
 import ActivityMap from "@/components/ActivityMap";
+import useStreaming from "@/hooks/useStreaming";
+import { useStreamingContext } from "@/contexts/StreamingContext";
 
 export default function ActivitiesPage({ params }: { params: any }) {
   // const { locationId } = React.use(params) as any;
@@ -19,7 +21,6 @@ export default function ActivitiesPage({ params }: { params: any }) {
   const router = useRouter();
   const searchParams = useSearchParams();
   const attractionIds = searchParams.get("attractions")?.split(",") || [];
-  console.log(activeTabs)
   useEffect(() => {
     if (attractionIds.length > 0) {
       fetchData();
@@ -144,7 +145,10 @@ export default function ActivitiesPage({ params }: { params: any }) {
         alert("Please select at least one activity");
         return;
       }
-
+      // if(selectedDate===""){
+      //   alert("Please select a start date");
+      //   return;
+      // }
       console.log(selectedActivities);
 
       const activityIds = selectedActivities.map((a) => a.id);
@@ -160,7 +164,7 @@ export default function ActivitiesPage({ params }: { params: any }) {
         userId: user.id,
         locationId: attractions[0]?.location.id,
       });
-      router.push("/itinerary");
+      router.push(`/itinerary`);
     } catch (err: any) {
       console.error(err.message);
     }
@@ -187,6 +191,18 @@ export default function ActivitiesPage({ params }: { params: any }) {
               <h1 className="text-3xl font-bold text-gray-900">
                 Available Activities
               </h1>
+              <div className="mt-2">
+                <label className="text-sm font-medium text-gray-700 mr-2" htmlFor="itinerary-date">
+                  Select Date:
+                </label>
+                <input
+                  type="date"
+                  id="itinerary-date"
+                  className="rounded-md border-gray-300 shadow-sm focus:ring-orange-500 focus:border-orange-500 text-sm px-3 py-1"
+                  // value={selectedDate}
+                  // onChange={(e) => setSelectedDate(e.target.value)}
+                />
+              </div>
               <p className="text-orange-600 mt-1">
                 Choose activities for your selected attractions
               </p>

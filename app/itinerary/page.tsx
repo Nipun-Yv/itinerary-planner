@@ -20,8 +20,11 @@ import { useHotelContext } from "@/contexts/HotelContext";
 import { useAutoScroll } from "@/hooks/useAutoScroll";
 import ItineraryLoadingBar from "@/components/ItineraryLoadingBar";
 import ActivityNameList from "@/components/ActivityNameList";
-
+import { useSearchParams } from "next/navigation";
 const ItineraryPage = () => {
+  const searchParams = useSearchParams();
+  const date = searchParams.get("date"); 
+
   const [selectedActivities, setSelectedActivities] = useState<Activity[]>([]);
   const { hotels } = useHotelContext();
   const carouselRef = useAutoScroll(hotels);
@@ -72,7 +75,7 @@ const ItineraryPage = () => {
   }
 
   return (
-    <StreamingContextProvider>
+
       <div className="w-full h-screen bg-gray-50">
         <div className="h-full p-6">
           <div className="min-h-screen bg-gradient-to-br from-orange-50 to-white p-4">
@@ -117,7 +120,6 @@ const ItineraryPage = () => {
           </div>
         </div>
       </div>
-    </StreamingContextProvider>
   );
 };
 
