@@ -22,13 +22,12 @@ const MapContext = createContext<MapContextType>({
 
 export const useMap = () => useContext(MapContext);
 
-// Create the Provider component
 export const MapProvider = ({ children }: { children: React.ReactNode }) => {
   const { isLoaded, loadError } = useJsApiLoader({
     googleMapsApiKey: process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY || "",
     libraries,
   });
-
+  console.log("")
   return (
     <MapContext.Provider value={{ isLoaded, loadError }}>
       {children}

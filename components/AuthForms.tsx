@@ -2,6 +2,8 @@
 
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
+import Link from 'next/link'
+import { ArrowLeft, Plane } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 
 export default function LoginPage() {
@@ -16,7 +18,7 @@ export default function LoginPage() {
     password: '',
   })
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
     setLoading(true)
     setError('')
@@ -48,75 +50,102 @@ export default function LoginPage() {
   }
 
   return (
-    <main className="min-h-screen flex items-center justify-center bg-gradient-to-br from-orange-50 to-orange-100 text-foreground p-4">
-      <div className="w-full max-w-md bg-white rounded-2xl shadow-xl p-8">
-        <h2 className="text-3xl font-semibold text-center text-orange-500 mb-2">
-          {isLogin ? 'Welcome Back' : 'Create Account'}
-        </h2>
-        <p className="text-center text-gray-600 mb-6">
-          {isLogin ? 'Sign in to plan your next adventure' : 'Join us to create amazing itineraries'}
-        </p>
-        <form onSubmit={handleSubmit} className="space-y-4">
-          {!isLogin && (
+    <main className="page-shell">
+      <div className="page-container flex min-h-screen items-center justify-center py-10">
+        <div className="grid w-full max-w-5xl overflow-hidden rounded-[2rem] border border-[#dddddd] bg-white shadow-[0_8px_28px_rgba(0,0,0,0.08)] lg:grid-cols-[1.05fr_0.95fr]">
+          <section className="hidden bg-[#222222] p-10 text-white lg:flex lg:flex-col lg:justify-between">
             <div>
-              <label className="block text-sm font-medium">Full Name</label>
-              <input
-                type="text"
-                required={!isLogin}
-                value={formData.name}
-                onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                placeholder="Enter your full name"
-                className="mt-1 w-full px-4 py-2 border rounded-md bg-input text-foreground focus:outline-none focus:ring-2 focus:ring-orange-400"
-              />
+              <Link href="/" className="inline-flex items-center gap-2 font-semibold">
+                <span className="grid size-9 place-items-center rounded-full bg-primary">
+                  <Plane className="size-5" aria-hidden="true" />
+                </span>
+                TripPlanner
+              </Link>
+              <h1 className="mt-10 text-4xl font-semibold leading-tight">
+                Plan trips with clarity, not chaos.
+              </h1>
+              <p className="mt-4 max-w-md text-white/70">
+                Sign in to choose destinations, curate activities, and generate a polished itinerary.
+              </p>
             </div>
-          )}
-          <div>
-            <label className="block text-sm font-medium">Email</label>
-            <input
-              type="email"
-              required
-              value={formData.email}
-              onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-              placeholder="Enter your email"
-              className="mt-1 w-full px-4 py-2 border rounded-md bg-input text-foreground focus:outline-none focus:ring-2 focus:ring-orange-400"
-            />
-          </div>
-          <div>
-            <label className="block text-sm font-medium">Password</label>
-            <input
-              type="password"
-              required
-              value={formData.password}
-              onChange={(e) => setFormData({ ...formData, password: e.target.value })}
-              placeholder="Enter your password"
-              className="mt-1 w-full px-4 py-2 border rounded-md bg-input text-foreground focus:outline-none focus:ring-2 focus:ring-orange-400"
-              minLength={6}
-            />
-          </div>
-          {error && (
-            <div className="p-3 bg-red-50 border border-red-200 rounded-lg">
-              <p className="text-sm text-red-600">{error}</p>
+            <p className="text-sm text-white/50">Beautiful planning for your next journey.</p>
+          </section>
+
+          <section className="p-8 md:p-10">
+            <Link href="/" className="mb-8 inline-flex items-center gap-2 text-sm font-medium text-[#6a6a6a] hover:text-[#222222]">
+              <ArrowLeft className="size-4" aria-hidden="true" />
+              Back to home
+            </Link>
+
+            <h2 className="text-3xl font-semibold text-[#222222]">
+              {isLogin ? 'Welcome back' : 'Create your account'}
+            </h2>
+            <p className="mt-2 text-[#6a6a6a]">
+              {isLogin ? 'Sign in to continue planning.' : 'Join TripPlanner and start your next itinerary.'}
+            </p>
+
+            <form onSubmit={handleSubmit} className="mt-8 space-y-4">
+              {!isLogin && (
+                <div>
+                  <label className="mb-2 block text-sm font-medium text-[#222222]">Full name</label>
+                  <input
+                    type="text"
+                    required={!isLogin}
+                    value={formData.name}
+                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                    placeholder="Enter your full name"
+                    className="w-full rounded-xl border border-[#dddddd] px-4 py-3 outline-none focus:border-[#222222]"
+                  />
+                </div>
+              )}
+              <div>
+                <label className="mb-2 block text-sm font-medium text-[#222222]">Email</label>
+                <input
+                  type="email"
+                  required
+                  value={formData.email}
+                  onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                  placeholder="Enter your email"
+                  className="w-full rounded-xl border border-[#dddddd] px-4 py-3 outline-none focus:border-[#222222]"
+                />
+              </div>
+              <div>
+                <label className="mb-2 block text-sm font-medium text-[#222222]">Password</label>
+                <input
+                  type="password"
+                  required
+                  value={formData.password}
+                  onChange={(e) => setFormData({ ...formData, password: e.target.value })}
+                  placeholder="Enter your password"
+                  className="w-full rounded-xl border border-[#dddddd] px-4 py-3 outline-none focus:border-[#222222]"
+                  minLength={6}
+                />
+              </div>
+              {error && (
+                <div className="rounded-xl border border-red-200 bg-red-50 p-3">
+                  <p className="text-sm text-red-600">{error}</p>
+                </div>
+              )}
+              <Button type="submit" disabled={loading} className="h-12 w-full rounded-xl text-base font-semibold">
+                {loading ? (isLogin ? 'Signing in...' : 'Creating account...') : (isLogin ? 'Sign in' : 'Create account')}
+              </Button>
+            </form>
+
+            <div className="mt-6 text-center text-sm text-[#6a6a6a]">
+              {isLogin ? "Don't have an account? " : 'Already have an account? '}
+              <button
+                type="button"
+                onClick={() => {
+                  setIsLogin(!isLogin)
+                  setError('')
+                  setFormData({ name: '', email: '', password: '' })
+                }}
+                className="font-semibold text-primary hover:underline"
+              >
+                {isLogin ? 'Sign up' : 'Sign in'}
+              </button>
             </div>
-          )}
-          <Button type="submit" disabled={loading} className="w-full py-2 text-base font-semibold">
-            {loading ? (isLogin ? 'Signing In...' : 'Creating Account...') : (isLogin ? 'Sign In' : 'Create Account')}
-          </Button>
-        </form>
-        <div className="mt-6 text-center">
-          <p className="text-gray-600">
-            {isLogin ? "Don't have an account? " : "Already have an account? "}
-            <button
-              type="button"
-              onClick={() => {
-                setIsLogin(!isLogin)
-                setError('')
-                setFormData({ name: '', email: '', password: '' })
-              }}
-              className="text-orange-600 hover:text-orange-700 font-medium hover:underline"
-            >
-              {isLogin ? 'Sign Up' : 'Sign In'}
-            </button>
-          </p>
+          </section>
         </div>
       </div>
     </main>

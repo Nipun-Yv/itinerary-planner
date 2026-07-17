@@ -1,81 +1,113 @@
-import { requireAuth } from '@/lib/auth';
+import Link from "next/link";
+import { ArrowRight, CalendarDays, Clock3, Compass, MapPin, Plane, Sparkles } from "lucide-react";
+import AuthButton from "@/components/AuthButton";
+import { requireAuth } from "@/lib/auth";
 
 export default async function Dashboard() {
   await requireAuth();
-  
-  const currentTime = new Date().toLocaleTimeString('en-US', { 
-    hour: 'numeric', 
-    minute: '2-digit',
-    hour12: true 
+
+  const now = new Date();
+  const currentTime = now.toLocaleTimeString("en-US", {
+    hour: "numeric",
+    minute: "2-digit",
+    hour12: true,
   });
-  
-  const currentDate = new Date().toLocaleDateString('en-US', {
-    weekday: 'long',
-    year: 'numeric',
-    month: 'long',
-    day: 'numeric'
+  const currentDate = now.toLocaleDateString("en-US", {
+    weekday: "long",
+    year: "numeric",
+    month: "long",
+    day: "numeric",
   });
-  const getGreeting = () => {
-  const hour = new Date().getHours();
-  
-  if (hour < 12) {
-    return "Good morning! 🌅";
-  } else if (hour < 17) {
-    return "Good afternoon! ☀️";
-  } else if (hour < 21) {
-    return "Good evening! 🌆";
-  } else {
-    return "Good night! 🌙";
-  }
-};
+  const hour = now.getHours();
+  const greeting =
+    hour < 12 ? "Good morning" : hour < 17 ? "Good afternoon" : hour < 21 ? "Good evening" : "Good night";
+
+  const steps = [
+    [MapPin, "Pick a destination"],
+    [CalendarDays, "Build your itinerary"],
+    [Plane, "Review routes and stays"],
+  ] as const;
 
   return (
-    <main className="min-h-screen bg-gradient-to-br from-slate-50 via-orange-50 to-rose-50 p-6">
-      <div className="max-w-6xl mx-auto">
-        {/* Header Section */}
-        
-      <header className="mb-8">
-        <div className="flex flex-col md:flex-row md:items-center md:justify-between">
-          <div>
-            <h1 className="text-5xl font-bold text-slate-800 mb-2">
-              {getGreeting()}
-            </h1>
-            <p className="text-slate-600 text-lg">{currentDate}</p>
-          </div>
-          <div className="mt-4 md:mt-0">
-            <div className="bg-white/70 backdrop-blur-lg rounded-2xl px-4 py-2 border border-orange-200/50">
-              <span className="text-slate-700 font-medium">{currentTime}</span>
+    <div className="page-shell bg-[#f7f7f7]">
+      <header className="border-b border-[#dddddd] bg-white">
+        <div className="page-container flex h-20 items-center justify-between">
+          <Link href="/" className="flex items-center gap-2 font-bold text-primary">
+            <span className="grid size-9 place-items-center rounded-full bg-primary text-white">
+              <Plane className="size-5" aria-hidden="true" />
+            </span>
+            <span className="hidden sm:inline">TripPlanner</span>
+          </Link>
+          <nav className="flex items-center gap-2" aria-label="Dashboard navigation">
+            <Link href="/locations" className="hidden rounded-full px-4 py-2 text-sm font-semibold hover:bg-[#f7f7f7] sm:block">
+              Explore
+            </Link>
+            <Link href="/hotels" className="hidden rounded-full px-4 py-2 text-sm font-semibold hover:bg-[#f7f7f7] sm:block">
+              Stays
+            </Link>
+            <div className="rounded-full border border-[#dddddd] px-4 py-2.5 shadow-sm">
+              <AuthButton />
             </div>
-          </div>
+          </nav>
         </div>
       </header>
 
-
-
-        {/* Inspiration Section */}
-        <div className="bg-white/80 backdrop-blur-lg rounded-3xl p-8 border border-orange-200/50">
-          <h3 className="text-xl font-bold text-slate-800 mb-6">Ready to Begin?</h3>
-          <div className="text-center py-8">
-            <div className="w-16 h-16 bg-gradient-to-br from-orange-400 to-rose-500 rounded-full flex items-center justify-center mx-auto mb-4">
-              <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
-              </svg>
-            </div>
-            <p className="text-slate-600 text-lg mb-6">
-              Every great adventure starts with a single step. What's your next destination?
-            </p>
-            <a
-              href="/plan"
-              className="inline-flex items-center bg-gradient-to-r from-orange-500 to-rose-500 text-white font-semibold px-8 py-3 rounded-xl hover:from-orange-600 hover:to-rose-600 transition-all duration-300 group"
-            >
-              Begin Your Journey
-              <svg className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-              </svg>
-            </a>
+      <main className="page-container py-10 sm:py-14">
+        <section className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
+          <div>
+            <p className="eyebrow">Your travel workspace</p>
+            <h1 className="mt-3 text-4xl font-semibold sm:text-5xl">{greeting}.</h1>
+            <p className="mt-3 text-[#6a6a6a]">{currentDate}</p>
           </div>
-        </div>
-      </div>
-    </main>
+          <div className="filter-chip w-fit">
+            <Clock3 className="size-4 text-primary" aria-hidden="true" />
+            {currentTime}
+          </div>
+        </section>
+
+        <section className="mt-10 grid gap-6 lg:grid-cols-[1.4fr_0.6fr]">
+          <div className="relative overflow-hidden rounded-3xl bg-[#222222] p-7 text-white sm:p-10">
+            <div className="absolute -right-16 -top-20 size-72 rounded-full bg-primary/25 blur-2xl" />
+            <div className="relative max-w-xl">
+              <span className="grid size-12 place-items-center rounded-2xl bg-white/10">
+                <Compass className="size-6 text-primary" aria-hidden="true" />
+              </span>
+              <p className="mt-10 text-sm font-semibold uppercase tracking-[0.16em] text-white/55">
+                Create a new trip
+              </p>
+              <h2 className="mt-3 text-3xl font-semibold sm:text-4xl">Where would you like to go next?</h2>
+              <p className="mt-4 leading-7 text-white/65">
+                Choose a destination, tell us what you enjoy, and shape a day-by-day journey around your pace.
+              </p>
+              <Link href="/plan" className="primary-button mt-8">
+                Begin your journey
+                <ArrowRight className="size-4" aria-hidden="true" />
+              </Link>
+            </div>
+          </div>
+
+          <div className="surface flex flex-col p-7">
+            <Sparkles className="size-6 text-primary" aria-hidden="true" />
+            <h2 className="mt-6 text-xl font-semibold">A simple way to start</h2>
+            <div className="mt-6 grid gap-5">
+              {steps.map(([Icon, label], index) => (
+                <div key={label} className="flex items-center gap-4">
+                  <span className="grid size-9 place-items-center rounded-full bg-[#f7f7f7] text-primary">
+                    <Icon className="size-4" aria-hidden="true" />
+                  </span>
+                  <div>
+                    <p className="text-xs font-semibold text-[#6a6a6a]">Step {index + 1}</p>
+                    <p className="text-sm font-semibold">{label}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+            <Link href="/locations" className="mt-auto pt-8 text-sm font-semibold underline">
+              Browse destinations
+            </Link>
+          </div>
+        </section>
+      </main>
+    </div>
   );
 }

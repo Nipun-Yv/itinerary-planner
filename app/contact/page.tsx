@@ -1,245 +1,138 @@
-"use client"
+"use client";
+
 import Link from "next/link";
-import { useState } from "react";
+import { ChangeEvent, FormEvent, useState } from "react";
+import { ChevronDown, Mail, MessageCircle, Send, Share2 } from "lucide-react";
+import SiteFooter from "@/components/SiteFooter";
+import SiteHeader from "@/components/SiteHeader";
+
+const methods = [
+  [Mail, "Email us", "For detailed questions about your account or trip.", "hello@tripplanner.com", "mailto:hello@tripplanner.com"],
+  [MessageCircle, "Live chat", "Talk with our team when you need a quick answer.", "Available 24/7", "#chat"],
+  [Share2, "Social media", "Follow product updates and travel inspiration.", "@TripPlannerAI", "#social"],
+];
+
+const faqs = [
+  ["How does AI itinerary planning work?", "Our AI analyzes your preferences, budget, dates, and interests to create a personalized itinerary with travel time and opening hours in mind."],
+  ["Can I modify the generated itinerary?", "You can modify, add, or remove activities and refine recommendations around your changes."],
+  ["How are hotels selected?", "Hotels are matched to your itinerary using location, budget, amenities, and guest reviews."],
+  ["Is there a cost to use TripPlanner?", "We offer both free and premium plans, with advanced AI features available on premium plans."],
+  ["Can I book through the platform?", "Once your itinerary is ready, you can book hotels and experiences through trusted partners."],
+];
 
 export default function ContactPage() {
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    subject: '',
-    message: ''
-  });
+  const [formData, setFormData] = useState({ name: "", email: "", subject: "", message: "" });
 
-  const handleChange = (e) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value
-    });
+  const handleChange = (event: ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) =>
+    setFormData({ ...formData, [event.target.name]: event.target.value });
+
+  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    console.log("Form submitted:", formData);
+    alert("Thank you for your message! We'll get back to you soon.");
+    setFormData({ name: "", email: "", subject: "", message: "" });
   };
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    // Handle form submission here
-    console.log('Form submitted:', formData);
-    alert('Thank you for your message! We\'ll get back to you soon.');
-    setFormData({ name: '', email: '', subject: '', message: '' });
-  };
-
-  const contactMethods = [
-    {
-      icon: "📧",
-      title: "Email Us",
-      description: "Get in touch via email for detailed inquiries",
-      contact: "hello@tripplanner.com",
-      action: "mailto:hello@tripplanner.com"
-    },
-    {
-      icon: "💬",
-      title: "Live Chat",
-      description: "Chat with our support team in real-time",
-      contact: "Available 24/7",
-      action: "#chat"
-    },
-    {
-      icon: "📱",
-      title: "Social Media",
-      description: "Follow us for updates and travel inspiration",
-      contact: "@TripPlannerAI",
-      action: "#social"
-    }
-  ];
-
-  const faqs = [
-    {
-      question: "How does the AI itinerary planning work?",
-      answer: "Our AI analyzes your preferences, budget, travel dates, and interests to create personalized itineraries. It considers factors like travel time between locations, opening hours, weather, and local events to optimize your trip."
-    },
-    {
-      question: "Can I modify the AI-generated itinerary?",
-      answer: "Absolutely! Our platform allows you to easily modify, add, or remove activities from your itinerary. The AI will automatically adjust recommendations and hotel suggestions based on your changes."
-    },
-    {
-      question: "How are hotels selected for my trip?",
-      answer: "Hotels are matched based on your itinerary, ensuring you're always close to your planned activities. We consider factors like location, budget, amenities, and guest reviews to recommend the best options."
-    },
-    {
-      question: "Is there a cost to use TripPlanner?",
-      answer: "We offer both free and premium plans. The free plan includes basic itinerary creation, while premium plans offer advanced AI features, unlimited itineraries, and exclusive hotel deals."
-    },
-    {
-      question: "Can I book hotels and activities directly through the platform?",
-      answer: "Yes! Once your itinerary is ready, you can book hotels, activities, and experiences directly through our platform with our trusted partners, all in one place."
-    }
-  ];
+  const field =
+    "mt-2 w-full rounded-xl border border-[#dddddd] bg-white px-4 py-3 outline-none focus:border-[#222222] focus:ring-2 focus:ring-primary/20";
 
   return (
-    <main className="min-h-screen bg-background">
-      {/* Navigation */}
-      <nav className="relative z-10 p-6 border-b border-orange-100">
-        <div className="flex justify-between items-center max-w-7xl mx-auto">
-          <Link href="/" className="text-xl font-bold text-orange-500">
-            ✈️ TripPlanner
-          </Link>
-          <div className="hidden md:flex space-x-8">
-            <Link href="/about" className="text-muted-foreground hover:text-orange-500 transition-colors font-medium">
-              About Us
-            </Link>
-            <Link href="/hotels" className="text-muted-foreground hover:text-orange-500 transition-colors font-medium">
-              Hotels & Stays
-            </Link>
-            <Link href="/contact" className="text-orange-500 font-medium">
-              Contact
-            </Link>
-          </div>
-        </div>
-      </nav>
-
-      {/* Hero Section */}
-      <section className="py-20 px-6 bg-gradient-to-br from-orange-50 to-orange-100">
-        <div className="max-w-4xl mx-auto text-center">
-          <h1 className="text-5xl md:text-6xl font-bold text-orange-500 mb-6">
-            Get in Touch
-          </h1>
-          <p className="text-xl text-gray-600 mb-8">
-            Have questions about TripPlanner? We're here to help you plan your perfect journey.
+    <div className="page-shell">
+      <SiteHeader />
+      <main>
+        <section className="page-container py-16 text-center sm:py-24">
+          <p className="eyebrow">Help and support</p>
+          <h1 className="mt-4 text-4xl font-semibold tracking-[-.04em] sm:text-6xl">How can we help?</h1>
+          <p className="mx-auto mt-5 max-w-2xl text-lg leading-8 text-[#6a6a6a]">
+            Questions about TripPlanner or your next journey? Our team is ready to point you in the right direction.
           </p>
-        </div>
-      </section>
+        </section>
 
-      {/* Contact Methods */}
-      <section className="py-16 px-6">
-        <div className="max-w-6xl mx-auto">
-          <h2 className="text-3xl font-bold text-center text-gray-900 mb-12">Ways to Reach Us</h2>
-          <div className="grid md:grid-cols-3 gap-8 mb-16">
-            {contactMethods.map((method, index) => (
-              <div key={index} className="bg-white p-8 rounded-2xl shadow-sm hover:shadow-md transition-shadow text-center">
-                <div className="text-4xl mb-4">{method.icon}</div>
-                <h3 className="text-xl font-bold text-gray-900 mb-3">{method.title}</h3>
-                <p className="text-gray-600 mb-4">{method.description}</p>
-                <div className="text-orange-500 font-semibold">{method.contact}</div>
-              </div>
+        <section className="page-container pb-20">
+          <div className="grid gap-5 md:grid-cols-3">
+            {methods.map(([Icon, title, description, contact, action]) => (
+              <a key={title as string} href={action as string} className="surface p-7 transition hover:-translate-y-1 hover:shadow-lg">
+                <span className="grid size-11 place-items-center rounded-full bg-primary/10 text-primary">
+                  <Icon className="size-5" aria-hidden="true" />
+                </span>
+                <h2 className="mt-6 text-lg font-semibold">{title as string}</h2>
+                <p className="mt-2 text-sm leading-6 text-[#6a6a6a]">{description as string}</p>
+                <p className="mt-5 text-sm font-semibold text-primary">{contact as string}</p>
+              </a>
             ))}
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Contact Form */}
-      <section className="py-16 px-6 bg-gray-50">
-        <div className="max-w-4xl mx-auto">
-          <div className="bg-white rounded-2xl shadow-lg p-8">
-            <h2 className="text-3xl font-bold text-center text-gray-900 mb-8">Send Us a Message</h2>
-            <form onSubmit={handleSubmit} className="space-y-6">
-              <div className="grid md:grid-cols-2 gap-6">
-                <div>
-                  <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-2">
-                    Full Name
-                  </label>
-                  <input
-                    type="text"
-                    id="name"
-                    name="name"
-                    value={formData.name}
-                    onChange={handleChange}
-                    required
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-orange-500 outline-none transition-colors"
-                    placeholder="Your full name"
-                  />
-                </div>
-                <div>
-                  <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-2">
-                    Email Address
-                  </label>
-                  <input
-                    type="email"
-                    id="email"
-                    name="email"
-                    value={formData.email}
-                    onChange={handleChange}
-                    required
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-orange-500 outline-none transition-colors"
-                    placeholder="your.email@example.com"
-                  />
-                </div>
-              </div>
-              <div>
-                <label htmlFor="subject" className="block text-sm font-medium text-gray-700 mb-2">
-                  Subject
+        <section className="border-y border-[#dddddd] bg-[#f7f7f7] py-20">
+          <div className="page-container grid gap-12 lg:grid-cols-[.7fr_1.3fr]">
+            <div>
+              <p className="eyebrow">Send a message</p>
+              <h2 className="mt-3 text-3xl font-semibold">Tell us what you need.</h2>
+              <p className="mt-4 leading-7 text-[#6a6a6a]">
+                Share a few details and we will help with planning, support, partnerships, or feedback.
+              </p>
+            </div>
+            <form onSubmit={handleSubmit} className="surface grid gap-6 p-6 sm:p-8">
+              <div className="grid gap-6 sm:grid-cols-2">
+                <label className="text-sm font-semibold">
+                  Full name
+                  <input name="name" value={formData.name} onChange={handleChange} required className={field} placeholder="Your full name" />
                 </label>
-                <select
-                  id="subject"
-                  name="subject"
-                  value={formData.subject}
-                  onChange={handleChange}
-                  required
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-orange-500 outline-none transition-colors"
-                >
+                <label className="text-sm font-semibold">
+                  Email address
+                  <input type="email" name="email" value={formData.email} onChange={handleChange} required className={field} placeholder="you@example.com" />
+                </label>
+              </div>
+              <label className="text-sm font-semibold">
+                Subject
+                <select name="subject" value={formData.subject} onChange={handleChange} required className={field}>
                   <option value="">Select a subject</option>
-                  <option value="general">General Inquiry</option>
-                  <option value="support">Technical Support</option>
-                  <option value="partnership">Partnership Opportunities</option>
-                  <option value="feedback">Feedback & Suggestions</option>
-                  <option value="press">Press & Media</option>
+                  <option value="general">General inquiry</option>
+                  <option value="support">Technical support</option>
+                  <option value="partnership">Partnership opportunities</option>
+                  <option value="feedback">Feedback and suggestions</option>
+                  <option value="press">Press and media</option>
                 </select>
-              </div>
-              <div>
-                <label htmlFor="message" className="block text-sm font-medium text-gray-700 mb-2">
-                  Message
-                </label>
-                <textarea
-                  id="message"
-                  name="message"
-                  value={formData.message}
-                  onChange={handleChange}
-                  required
-                  rows={6}
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-orange-500 outline-none transition-colors resize-vertical"
-                  placeholder="Tell us how we can help you..."
-                ></textarea>
-              </div>
-              <div className="text-center">
-                <button
-                  type="submit"
-                  className="px-8 py-4 bg-orange-500 hover:bg-orange-400 text-white font-semibold rounded-xl transition-all duration-300 transform hover:scale-105"
-                >
-                  Send Message
-                </button>
-              </div>
+              </label>
+              <label className="text-sm font-semibold">
+                Message
+                <textarea name="message" value={formData.message} onChange={handleChange} required rows={6} className={`${field} resize-y`} placeholder="Tell us how we can help..." />
+              </label>
+              <button type="submit" className="primary-button justify-self-start">
+                Send message
+                <Send className="size-4" aria-hidden="true" />
+              </button>
             </form>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* FAQ Section */}
-      <section className="py-16 px-6">
-        <div className="max-w-4xl mx-auto">
-          <h2 className="text-3xl font-bold text-center text-gray-900 mb-12">Frequently Asked Questions</h2>
-          <div className="space-y-6">
-            {faqs.map((faq, index) => (
-              <div key={index} className="bg-white rounded-lg shadow-sm border border-gray-200">
-                <div className="p-6">
-                  <h3 className="text-lg font-semibold text-gray-900 mb-3">{faq.question}</h3>
-                  <p className="text-gray-600 leading-relaxed">{faq.answer}</p>
-                </div>
-              </div>
-            ))}
+        <section className="page-container py-20">
+          <div className="mx-auto max-w-4xl">
+            <div className="text-center">
+              <p className="eyebrow">Common questions</p>
+              <h2 className="mt-3 text-3xl font-semibold">Quick answers before you go</h2>
+            </div>
+            <div className="mt-10 divide-y divide-[#dddddd] border-y border-[#dddddd]">
+              {faqs.map(([question, answer]) => (
+                <details key={question} className="group py-6">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold">
+                    {question}
+                    <ChevronDown className="size-5 shrink-0 transition group-open:rotate-180" aria-hidden="true" />
+                  </summary>
+                  <p className="mt-4 max-w-3xl text-sm leading-6 text-[#6a6a6a]">{answer}</p>
+                </details>
+              ))}
+            </div>
+            <div className="mt-12 text-center">
+              <p className="text-[#6a6a6a]">Ready to plan instead?</p>
+              <Link href="/auth" className="primary-button mt-5">
+                Get started
+              </Link>
+            </div>
           </div>
-        </div>
-      </section>
-
-      {/* CTA Section */}
-      <section className="py-16 px-6 bg-orange-500 text-white">
-        <div className="max-w-4xl mx-auto text-center">
-          <h2 className="text-4xl font-bold mb-6">Ready to Start Planning?</h2>
-          <p className="text-xl text-orange-100 mb-8">
-            Don't let planning hold you back from your next adventure. Try TripPlanner today!
-          </p>
-          <Link href="/auth">
-            <button className="px-8 py-4 bg-white text-orange-500 font-semibold rounded-xl hover:bg-orange-50 transition-colors">
-              Get Started Now
-            </button>
-          </Link>
-        </div>
-      </section>
-    </main>
+        </section>
+      </main>
+      <SiteFooter />
+    </div>
   );
 }

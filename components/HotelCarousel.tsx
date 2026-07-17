@@ -6,26 +6,25 @@ export const HotelCarousel = ({ hotels }: { hotels: Hotel[] }) => {
   if (!hotels.length) return null;
 
   return (
-    <div className="mt-8">
-      <div className="flex items-center justify-between mb-4">
-        <h2 className="text-xl font-bold text-gray-900 flex items-center">
-          <span className="bg-gradient-to-r from-amber-400 to-orange-500 text-transparent bg-clip-text">
-            Luxury Stays
-          </span>
-          <span className="mx-2">•</span>
-          <span>Curated For You</span>
-        </h2>
+    <div>
+      <div className="mb-5 flex items-end justify-between gap-4">
+        <div>
+          <p className="eyebrow mb-1">Along your route</p>
+          <h2 className="text-2xl font-semibold tracking-tight text-gray-950">
+            Stays picked for your trip
+          </h2>
+        </div>
         <div className="flex space-x-2">
-          <button className="p-2 rounded-full bg-white border border-orange-200 text-orange-500 hover:bg-orange-50">
+          <button className="rounded-full border border-gray-300 bg-white p-2 text-gray-800 transition hover:border-gray-950" aria-label="Previous stays">
             <ChevronLeft className="w-5 h-5" />
           </button>
-          <button className="p-2 rounded-full bg-white border border-orange-200 text-orange-500 hover:bg-orange-50">
+          <button className="rounded-full border border-gray-300 bg-white p-2 text-gray-800 transition hover:border-gray-950" aria-label="Next stays">
             <ChevronRight className="w-5 h-5" />
           </button>
         </div>
       </div>
 
-      <div className="flex overflow-x-auto pb-6 -mx-4 px-4">
+      <div className="-mx-4 flex snap-x gap-5 overflow-x-auto px-4 pb-4">
         {hotels.map((hotel) => (
           <HotelCard key={hotel.id} hotel={hotel} />
         ))}

@@ -44,8 +44,7 @@ export default function AuthButton() {
 
   if (isLoading) {
     return (
-      <div className="text-muted-foreground font-medium">
-        ...
+      <div className="h-5 w-12 animate-pulse rounded bg-[#ebebeb]" aria-label="Checking account">
       </div>
     )
   }
@@ -53,9 +52,9 @@ export default function AuthButton() {
   return (
     <button 
       onClick={isLoggedIn ? handleLogout : handleLogin}
-      className="text-muted-foreground hover:text-orange-500 transition-colors font-medium"
+      className="text-sm font-semibold text-[#222222] transition-colors hover:text-primary"
     >
-      {isLoggedIn ? 'Logout' : 'Login'}
+      {isLoggedIn ? 'Log out' : 'Log in'}
     </button>
   )
 }

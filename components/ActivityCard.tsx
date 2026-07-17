@@ -1,98 +1,95 @@
-import { Activity } from "@prisma/client";
-import { Attraction } from "@prisma/client";
-import React from "react";
+import { Activity, Attraction } from "@prisma/client";
+import { Check, Clock3, MapPin } from "lucide-react";
+import { getCategoryIcon } from "@/lib/categoryIcons";
 
-  const formatCurrency = (amount:number) => {
-    return new Intl.NumberFormat("en-IN", {
-      style: "currency",
-      currency: "INR",
-      minimumFractionDigits: 0,
-      maximumFractionDigits: 0,
-    }).format(amount);
-  };
+const formatCurrency = (amount: number) =>
+  new Intl.NumberFormat("en-IN", {
+    style: "currency",
+    currency: "INR",
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 0,
+  }).format(amount);
 
-  const getActivityIcon = (category:string) => {
-    const icons = {
-      adventure: "🏔️",
-      cultural: "🎭",
-      food: "🍽️",
-      shopping: "🛍️",
-      entertainment: "🎡",
-      spiritual: "🙏",
-      photography: "📸",
-      educational: "📚",
-      relaxation: "🧘",
-      sports: "⚽",
-    };
-    return icons[category.toLowerCase()] || "🎯";
-  };
+const formatDuration = (minutes: number) => {
+  if (minutes < 60) return `${minutes}m`;
+  const hours = Math.floor(minutes / 60);
+  const mins = minutes % 60;
+  return mins > 0 ? `${hours}h ${mins}m` : `${hours}h`;
+};
 
-  const formatDuration = (minutes:number) => {
-    if (minutes < 60) return `${minutes}m`;
-    const hours = Math.floor(minutes / 60);
-    const mins = minutes % 60;
-    return mins > 0 ? `${hours}h ${mins}m` : `${hours}h`;
-  };
-
-const ActivityCard = ({activity,toggleActivity,isSelected,attraction}:{activity:Activity,isSelected:boolean ,attraction:Attraction,
-  toggleActivity:(activity:Activity)=>void
+const ActivityCard = ({
+  activity,
+  toggleActivity,
+  isSelected,
+  attraction,
+}: {
+  activity: Activity;
+  isSelected: boolean;
+  attraction: Attraction;
+  toggleActivity: (activity: Activity) => void;
 }) => {
+  const CategoryIcon = getCategoryIcon(activity.category);
+
   return (
-    <div
-      key={activity.id}
+    <button
+      type="button"
       onClick={() => toggleActivity(activity)}
-      className={`cursor-pointer rounded-xl shadow-sm border-2 transition-all duration-200 hover:shadow-lg hover:-translate-y-1 ${
+      aria-pressed={isSelected}
+      className={`group w-full overflow-hidden rounded-2xl border bg-white text-left transition focus:outline-none focus-visible:ring-2 focus-visible:ring-[#222222] focus-visible:ring-offset-2 ${
         isSelected
-          ? "border-orange-500 bg-orange-50 shadow-orange-100"
-          : "border-gray-200 bg-white hover:border-orange-300"
+          ? "border-[#222222] shadow-md"
+          : "border-[#dddddd] hover:shadow-md"
       }`}
     >
-      {/* Header */}
-      <div className="p-5 pb-0">
-        <div className="flex items-start justify-between mb-3">
-          <div className="flex-1">
-            <h3 className="font-semibold text-lg text-gray-900 leading-tight mb-1">
+      <div className="p-5">
+        <div className="mb-3 flex items-start justify-between gap-3">
+          <div className="min-w-0 flex-1">
+            <h3 className="text-lg font-semibold leading-tight text-[#222222]">
               {activity.name}
             </h3>
-            <p className="text-sm text-orange-600 font-medium">
-              📍 {attraction?.name}
+            <p className="mt-1 inline-flex items-center gap-1.5 text-sm text-[#6a6a6a]">
+              <MapPin className="size-4 shrink-0" aria-hidden="true" />
+              {attraction?.name}
             </p>
           </div>
-          {/* Selection Indicator */}
           <div
-            className={`w-6 h-6 rounded-full border-2 flex items-center justify-center transition-all ml-3 flex-shrink-0 ${
+            className={`flex size-8 shrink-0 items-center justify-center rounded-full border transition ${
               isSelected
-                ? "bg-orange-500 border-orange-500"
-                : "bg-white border-gray-300"
+                ? "border-[#222222] bg-[#222222] text-white"
+                : "border-[#dddddd] bg-white text-transparent"
             }`}
           >
-            {isSelected && <span className="text-white text-sm">✓</span>}
+            <Check className="size-4" aria-hidden="true" />
           </div>
         </div>
+
         {activity.description && (
-          <p className="text-gray-600 text-sm mb-4 line-clamp-3">
+          <p className="mb-4 line-clamp-3 text-sm leading-6 text-[#6a6a6a]">
             {activity.description}
           </p>
         )}
-      </div>
-      {/* Footer */}
-      <div className="p-5 pt-0">
-        <div className="flex items-center justify-between">
-          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-amber-100 text-amber-800">
-            {getActivityIcon(activity.category)} {activity.category}
+
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <span className="filter-chip inline-flex items-center gap-1.5 capitalize">
+            <CategoryIcon className="size-4" aria-hidden="true" />
+            {activity.category}
           </span>
-          <div className="flex items-center space-x-3 text-sm text-gray-500">
-            <span>⏱️ {formatDuration(activity.duration)}</span>
-            {activity.price && (
-              <span className="font-medium text-green-600">
+          <div className="flex items-center gap-3 text-sm text-[#6a6a6a]">
+            <span className="inline-flex items-center gap-1">
+              <Clock3 className="size-4" aria-hidden="true" />
+              {formatDuration(activity.duration)}
+            </span>
+            {activity.price ? (
+              <span className="font-semibold text-[#222222]">
                 {formatCurrency(activity.price)}
               </span>
+            ) : (
+              <span>Free</span>
             )}
-            {!activity.price && <span className="text-gray-400"> Fee</span>}
           </div>
         </div>
       </div>
-    </div>
+    </button>
   );
 };
 

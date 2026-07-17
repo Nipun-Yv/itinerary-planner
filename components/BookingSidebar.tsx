@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import { BedDouble, CalendarDays, ShieldCheck } from 'lucide-react';
 
 interface BookingSidebarProps {
   hotelName: string;
@@ -77,57 +78,65 @@ export default function BookingSidebar({ hotelName, price }: BookingSidebarProps
   })();
 
   return (
-    <div className="lg:col-span-1">
+    <aside className="lg:col-span-1" aria-label={`Book ${hotelName}`}>
       <div className="sticky top-24">
-        <div className="bg-white border border-orange-200 rounded-xl p-6 shadow-lg">
+        <div className="surface p-6 shadow-lg">
           <div className="mb-6">
             {price ? (
               <div>
                 <div className="flex items-baseline gap-2 mb-2">
-                  <span className="text-3xl font-bold text-orange-500">₹{price.toLocaleString()}</span>
-                  <span className="text-muted-foreground">per night</span>
+                  <span className="text-2xl font-semibold text-gray-950">₹{price.toLocaleString()}</span>
+                  <span className="text-gray-500">night</span>
                 </div>
                 {nights > 1 && (
-                  <p className="text-sm text-muted-foreground">
+                  <p className="text-sm text-gray-500">
                     {nights} night{nights > 1 ? 's' : ''} • {rooms} room{rooms > 1 ? 's' : ''}
                   </p>
                 )}
               </div>
             ) : (
               <div className="text-center py-4">
-                <p className="text-muted-foreground">Contact for pricing</p>
+                <p className="text-gray-500">Contact for pricing</p>
               </div>
             )}
           </div>
 
           <div className="space-y-4 mb-6">
-            <div className="grid grid-cols-2 gap-4">
-              <div className="border border-gray-300 rounded-lg p-3">
-                <label className="block text-xs font-medium text-muted-foreground mb-1">CHECK-IN</label>
+            <div className="overflow-hidden rounded-xl border border-gray-300">
+              <div className="grid grid-cols-2 divide-x divide-gray-300">
+              <div className="p-3">
+                <label className="mb-1 flex items-center gap-1.5 text-xs font-semibold text-gray-700">
+                  <CalendarDays className="h-3.5 w-3.5" /> CHECK-IN
+                </label>
                 <input 
                   type="date" 
-                  className="w-full text-sm border-none outline-none"
+                  className="w-full border-none bg-transparent text-sm outline-none"
                   value={checkIn}
                   min={today}
                   onChange={(e) => handleCheckInChange(e.target.value)}
                 />
               </div>
-              <div className="border border-gray-300 rounded-lg p-3">
-                <label className="block text-xs font-medium text-muted-foreground mb-1">CHECK-OUT</label>
+              <div className="p-3">
+                <label className="mb-1 flex items-center gap-1.5 text-xs font-semibold text-gray-700">
+                  <CalendarDays className="h-3.5 w-3.5" /> CHECK-OUT
+                </label>
                 <input 
                   type="date" 
-                  className="w-full text-sm border-none outline-none"
+                  className="w-full border-none bg-transparent text-sm outline-none"
                   value={checkOut}
                   min={minCheckOut}
                   onChange={(e) => handleCheckOutChange(e.target.value)}
                 />
               </div>
             </div>
+            </div>
             
-            <div className="border border-gray-300 rounded-lg p-3">
-              <label className="block text-xs font-medium text-muted-foreground mb-1">ROOMS</label>
+            <div className="rounded-xl border border-gray-300 p-3">
+              <label className="mb-1 flex items-center gap-1.5 text-xs font-semibold text-gray-700">
+                <BedDouble className="h-3.5 w-3.5" /> ROOMS
+              </label>
               <select 
-                className="w-full text-sm border-none outline-none"
+                className="w-full border-none bg-transparent text-sm outline-none"
                 value={rooms}
                 onChange={(e) => setRooms(parseInt(e.target.value))}
               >
@@ -140,36 +149,37 @@ export default function BookingSidebar({ hotelName, price }: BookingSidebarProps
             </div>
           </div>
 
-          <button className="w-full bg-orange-500 hover:bg-orange-600 text-white font-semibold py-4 rounded-xl transition-colors mb-4">
+          <button className="primary-button mb-4 w-full py-3.5">
             {price ? `Reserve for ₹${total.toLocaleString()}` : 'Check Availability'}
           </button>
 
-          <p className="text-center text-sm text-muted-foreground">
-            You won't be charged yet
+          <p className="flex items-center justify-center gap-1.5 text-center text-sm text-gray-500">
+            <ShieldCheck className="h-4 w-4" />
+            You won&apos;t be charged yet
           </p>
 
           {price && (
             <div className="mt-6 pt-6 border-t border-gray-200">
               <div className="space-y-2">
                 <div className="flex justify-between items-center">
-                  <span className="text-sm text-muted-foreground">
+                  <span className="text-sm text-gray-500">
                     ₹{price.toLocaleString()} × {nights} night{nights > 1 ? 's' : ''} × {rooms} room{rooms > 1 ? 's' : ''}
                   </span>
                   <span className="text-sm">₹{subtotal.toLocaleString()}</span>
                 </div>
                 <div className="flex justify-between items-center">
-                  <span className="text-sm text-muted-foreground">Service fee (12%)</span>
+                  <span className="text-sm text-gray-500">Service fee (12%)</span>
                   <span className="text-sm">₹{serviceFee.toLocaleString()}</span>
                 </div>
               </div>
               <div className="flex justify-between items-center pt-4 mt-4 border-t border-gray-200 font-semibold">
                 <span>Total</span>
-                <span className="text-orange-500">₹{total.toLocaleString()}</span>
+                <span className="text-gray-950">₹{total.toLocaleString()}</span>
               </div>
             </div>
           )}
         </div>
       </div>
-    </div>
+    </aside>
   );
 }

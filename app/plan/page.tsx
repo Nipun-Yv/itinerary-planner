@@ -1,75 +1,82 @@
-'use client';
-import { useRouter } from 'next/navigation';
+"use client";
+
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { ArrowLeft, ArrowRight, MapPin, Plane, Sparkles } from "lucide-react";
 
 export default function PlanPage() {
   const router = useRouter();
-  const handleContinue = () => router.push('/locations');
+  const handleContinue = () => router.push("/locations");
 
   return (
-    <main className="min-h-screen bg-gradient-to-br from-orange-50 via-amber-50 to-rose-50 flex items-center justify-center p-6">
-      <div className="max-w-4xl w-full">
-        {/* Header Section */}
-        <div className="text-center mb-12">
-          <div className="inline-flex items-center justify-center w-20 h-20 bg-gradient-to-br from-orange-500 to-rose-500 rounded-full mb-6 shadow-lg">
-            <svg className="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
-            </svg>
+    <div className="page-shell bg-[#f7f7f7]">
+      <header className="border-b border-[#dddddd] bg-white">
+        <div className="page-container flex h-20 items-center justify-between">
+          <Link href="/dashboard" className="flex items-center gap-2 font-bold text-primary">
+            <span className="grid size-9 place-items-center rounded-full bg-primary text-white">
+              <Plane className="size-5" aria-hidden="true" />
+            </span>
+            <span className="hidden sm:inline">TripPlanner</span>
+          </Link>
+          <div className="flex items-center gap-3">
+            <span className="hidden text-sm text-[#6a6a6a] sm:inline">Create a trip</span>
+            <span className="h-1.5 w-20 overflow-hidden rounded-full bg-[#dddddd]">
+              <span className="block h-full w-1/3 rounded-full bg-primary" />
+            </span>
           </div>
-          <h1 className="text-5xl font-bold bg-gradient-to-r from-orange-600 to-rose-600 bg-clip-text text-transparent mb-4">
-            Plan Your Adventure
-          </h1>
-          <p className="text-xl text-gray-600 max-w-2xl mx-auto leading-relaxed">
-            Let's create an unforgettable journey tailored just for you. Every great adventure begins with choosing the perfect destination.
-          </p>
         </div>
+      </header>
 
-        <div className="bg-white/80 backdrop-blur-lg rounded-3xl shadow-2xl border border-orange-200/50 overflow-hidden">
-          <div className="p-8 md:p-12">
+      <main className="page-container flex min-h-[calc(100vh-5rem)] items-center py-10 sm:py-16">
+        <div className="mx-auto w-full max-w-5xl">
+          <div className="grid overflow-hidden rounded-3xl border border-[#dddddd] bg-white shadow-[0_2px_20px_rgba(0,0,0,0.07)] lg:grid-cols-[0.8fr_1.2fr]">
+            <div className="relative min-h-64 overflow-hidden bg-[#222222] p-8 text-white sm:p-10 lg:min-h-[520px]">
+              <div className="absolute -left-20 -top-20 size-72 rounded-full bg-primary/30 blur-3xl" />
+              <div className="relative flex h-full flex-col justify-between">
+                <span className="grid size-12 place-items-center rounded-2xl bg-white/10">
+                  <MapPin className="size-6 text-primary" aria-hidden="true" />
+                </span>
+                <div className="mt-20 lg:mt-0">
+                  <p className="text-sm font-semibold uppercase tracking-[0.16em] text-white/55">Step one</p>
+                  <h1 className="mt-3 text-3xl font-semibold leading-tight sm:text-4xl">
+                    Start with somewhere you cannot stop thinking about.
+                  </h1>
+                </div>
+              </div>
+            </div>
 
-
-            <div className="text-center">
-              <div className="mb-6">
-                <h2 className="text-2xl font-bold text-gray-800 mb-3">Ready to Start?</h2>
-                <p className="text-gray-600">
-                  The world is full of incredible places waiting to be explored. Let's find yours!
+            <div className="flex flex-col justify-center p-7 sm:p-12">
+              <Sparkles className="size-7 text-primary" aria-hidden="true" />
+              <p className="eyebrow mt-8">Plan your adventure</p>
+              <h2 className="mt-3 text-3xl font-semibold sm:text-4xl">Choose your destination.</h2>
+              <p className="mt-5 text-lg leading-8 text-[#6a6a6a]">
+                Explore places and select the destination that will anchor your itinerary.
+              </p>
+              <div className="mt-8 rounded-2xl bg-[#f7f7f7] p-5">
+                <p className="text-sm font-semibold">What comes next</p>
+                <p className="mt-2 text-sm leading-6 text-[#6a6a6a]">
+                  Select attractions, refine activities, and generate your day-by-day plan.
                 </p>
               </div>
-              
-              <button 
-                onClick={handleContinue}
-                className="group relative inline-flex items-center justify-center px-8 py-4 text-lg font-semibold text-white bg-gradient-to-r from-orange-500 to-rose-500 hover:from-orange-600 hover:to-rose-600 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105"
-              >
-                <svg className="w-6 h-6 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-                </svg>
-                Choose Location
-                <svg className="w-5 h-5 ml-3 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                </svg>
+              <button onClick={handleContinue} className="primary-button mt-8 w-full sm:w-fit">
+                Choose a location
+                <ArrowRight className="size-4" aria-hidden="true" />
               </button>
             </div>
           </div>
-        </div>
 
-        <div className="flex justify-between items-center mt-8">
-          <button 
-            onClick={() => router.back()}
-            className="flex items-center text-gray-600 hover:text-orange-600 transition-colors"
-          >
-            <svg className="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-            </svg>
-            Back to Dashboard
-          </button>
-          
-          <div className="flex space-x-2">
-            <div className="w-2 h-2 bg-orange-500 rounded-full"></div>
-            <div className="w-2 h-2 bg-gray-300 rounded-full"></div>
-            <div className="w-2 h-2 bg-gray-300 rounded-full"></div>
+          <div className="mt-6 flex items-center justify-between">
+            <button
+              onClick={() => router.push("/")}
+              className="inline-flex items-center gap-2 text-sm font-semibold text-[#6a6a6a] hover:text-[#222222]"
+            >
+              <ArrowLeft className="size-4" aria-hidden="true" />
+              Back to dashboard
+            </button>
+            <span className="text-xs font-semibold text-[#6a6a6a]">1 of 3</span>
           </div>
         </div>
-      </div>
-    </main>
+      </main>
+    </div>
   );
 }

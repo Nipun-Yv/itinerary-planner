@@ -7,10 +7,10 @@ import {
   CalendarDays,
   MapPin,
   Clock,
-  Users,
-  Plus,
-  Filter,
-  Loader2,
+  Car,
+  Compass,
+  BedDouble,
+  X,
 } from "lucide-react";
 import { CalendarActivity } from "@/types/Activity";
 import useStreaming from "@/hooks/useStreaming";
@@ -18,21 +18,16 @@ import useStreaming from "@/hooks/useStreaming";
 const localizer = dayjsLocalizer(dayjs);
 
 const eventTypes = {
-  meeting: { icon: Users, label: "Meeting" },
-  meal: { icon: MapPin, label: "Dining" },
-  travel: { icon: MapPin, label: "Travel" },
-  accommodation: { icon: MapPin, label: "Stay" },
+  adventure: { icon: Compass, label: "Adventure" },
+  "tourist attraction": { icon: MapPin, label: "Attraction" },
+  commute: { icon: Car, label: "Travel" },
+  rest: { icon: BedDouble, label: "Rest" },
 };
 
 const TripCalendar = () => {
   const {
-    isComplete,
     events,
-    itineraryItems,
-    error,
     connectionStatus,
-    startStreaming,
-    stopStreaming,
   } = useStreaming();
 
   const [date, setDate] = useState<Date>(new Date());
@@ -66,21 +61,19 @@ const TripCalendar = () => {
   const customEventPropGetter = (event: CalendarActivity) => ({
     style: {
       backgroundColor: event.color,
-      color: `${event.color == "white" ? "orange" : "white"}`,
-      border: "none",
-      borderRadius: "5px",
+      color: event.color === "#f5f5f4" ? "#292524" : "white",
+      border: "1px solid rgba(255,255,255,0.55)",
+      borderRadius: "8px",
       fontSize: "13px",
       fontWeight: "500",
       cursor: "pointer",
-      boxShadow: "0 2px 4px rgba(0, 0, 0, 0.1)",
+      boxShadow: "none",
       transition: "all 0.2s ease-in-out",
-      borderBottom: "1px solid white",
     },
   });
   return (
-    <div className="min-h-screen bg-gradient-to-br from-orange-50 to-white flex-3/4">
-      <div className="bg-white rounded-xl shadow-lg border border-orange-100 overflow-hidden backdrop-blur-sm"
-        ref={calendarContainerRef}>
+    <div className="min-w-0">
+      <div className="surface overflow-hidden p-2 sm:p-4" ref={calendarContainerRef}>
         <Calendar
           localizer={localizer}
           events={events}
@@ -93,44 +86,22 @@ const TripCalendar = () => {
           timeslots={1}
           view={view}
           date={date}
-          style={{ height: "700px" }}
+          style={{ height: "680px" }}
           eventPropGetter={customEventPropGetter}
           popup={true}
         />
       </div>
-      {/* <button
-        onClick={startStreaming}
-        disabled={
-          connectionStatus === "connecting" || connectionStatus === "connected"
-        }
-        className="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2 transition-colors"
-      >
-        {connectionStatus === "connecting" && (
-          <Loader2 className="w-4 h-4 animate-spin" />
-        )}
-        {connectionStatus === "connecting"
-          ? "Connecting..."
-          : "Generate Itinerary"}
-      </button>
-
-      <button
-        onClick={stopStreaming}
-        disabled={connectionStatus === "disconnected"}
-        className="px-6 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
-      >
-        Stop Stream
-      </button> */}
-      <div className="flex items-center gap-2">
+      <div className="mt-3 flex items-center gap-2 px-1">
         <div
           className={`w-3 h-3 rounded-full transition-colors ${
             connectionStatus === "connected"
               ? "bg-green-500"
               : connectionStatus === "connecting"
-              ? "bg-yellow-500 animate-pulse"
+              ? "bg-gray-400 animate-pulse"
               : connectionStatus === "error"
               ? "bg-red-500"
               : connectionStatus === "completed"
-              ? "bg-blue-500"
+              ? "bg-rose-500"
               : "bg-gray-500"
           }`}
         ></div>
@@ -145,7 +116,7 @@ const TripCalendar = () => {
           onClick={() => setSelectedEvent(null)}
         >
           <div
-            className="bg-white rounded-2xl p-6 max-w-md w-full shadow-2xl border border-orange-100 transform transition-all"
+            className="surface w-full max-w-md p-6 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-start justify-between mb-4">
@@ -156,7 +127,7 @@ const TripCalendar = () => {
                 >
                   {(() => {
                     const EventIcon =
-                      eventTypes[selectedEvent.type]?.icon || CalendarDays;
+                      eventTypes[selectedEvent.activity_type]?.icon || CalendarDays;
                     return <EventIcon className="w-6 h-6 text-white" />;
                   })()}
                 </div>
@@ -164,44 +135,30 @@ const TripCalendar = () => {
                   <h3 className="text-lg font-semibold text-gray-900">
                     {selectedEvent.title}
                   </h3>
-                  <p className="text-sm text-orange-600 font-medium">
-                    {eventTypes[selectedEvent.type]?.label}
+                  <p className="text-sm font-medium text-rose-500">
+                    {eventTypes[selectedEvent.activity_type]?.label}
                   </p>
                 </div>
               </div>
               <button
                 onClick={() => setSelectedEvent(null)}
-                className="text-gray-400 hover:text-gray-600 text-2xl font-light w-8 h-8 flex items-center justify-center rounded-lg hover:bg-gray-100 transition-colors"
+                className="flex h-8 w-8 items-center justify-center rounded-full text-gray-400 transition-colors hover:bg-gray-100 hover:text-gray-700"
+                aria-label="Close event details"
               >
-                ×
+                <X className="h-4 w-4" />
               </button>
             </div>
 
             <div className="space-y-3 mb-6">
-              <div className="flex items-center space-x-3 text-sm text-gray-600 p-3 bg-orange-50 rounded-lg">
-                <Clock className="w-4 h-4 text-orange-500" />
+              <div className="flex items-center space-x-3 rounded-lg bg-gray-50 p-3 text-sm text-gray-600">
+                <Clock className="w-4 h-4 text-rose-500" />
                 <span className="font-medium">
                   {dayjs(selectedEvent.start).format("MMM DD, YYYY HH:mm")} -
                   {dayjs(selectedEvent.end).format("HH:mm")}
                 </span>
               </div>
 
-              {selectedEvent.location && (
-                <div className="flex items-center space-x-3 text-sm text-gray-600 p-3 bg-orange-50 rounded-lg">
-                  <MapPin className="w-4 h-4 text-orange-500" />
-                  <span className="font-medium">{selectedEvent.location}</span>
-                </div>
-              )}
             </div>
-
-            {/* <div className="flex space-x-3">
-              <button className="flex-1 bg-gradient-to-r from-orange-400 to-orange-500 text-white py-3 px-4 rounded-lg font-medium hover:from-orange-500 hover:to-orange-600 shadow-lg hover:shadow-xl transition-all transform hover:scale-105">
-                Edit Event
-              </button>
-              <button className="px-6 py-3 border border-orange-200 text-orange-700 rounded-lg hover:bg-orange-50 font-medium transition-colors">
-                Delete
-              </button>
-            </div> */}
           </div>
         </div>
       )}

@@ -7,11 +7,11 @@ import { useStreamingContext } from "@/contexts/StreamingContext";
 import { useMap } from "@/contexts/MapContext"; // <-- Import your custom hook
 import { redirect } from "next/navigation";
 import { useHotelContext } from "@/contexts/HotelContext";
-import { CalendarDays, Loader2Icon } from "lucide-react";
+import { Building2, Loader2, MapPin } from "lucide-react";
 
 const containerStyle: React.CSSProperties = {
   width: "100%",
-  height: "80%",
+  height: "560px",
 };
 
 type DecodedPath = {
@@ -168,28 +168,38 @@ export default function RouteMap() {
     }
   }, [routePath, isLoaded]);
   // Handle loading and error states gracefully
-  if (loadError) return <div>Error loading map</div>;
+  if (loadError) {
+    return (
+      <div className="surface flex min-h-48 items-center justify-center p-6 text-sm text-gray-600">
+        The route map could not be loaded.
+      </div>
+    );
+  }
 
   return (
-    <div className="flex-1/4">
-                <div className="bg-white rounded-xl p-6 border border-orange-100 shadow-lg hover:shadow-xl transition-shadow">
-                  <div className="flex items-center justify-between">
-                    <div>
-                      <p className="text-sm text-orange-600  text-center font-light">
-                        {hotelLocations.length==0?"Searching  for":null} Hotels and Stays closest to your route path
-                      </p>
-                      <p className="text-2xl font-bold text-gray-900">
-            
-                      </p>
-                    </div>
-                    <div className="w-10 h-10  rounded-lg flex items-center justify-center">
-                      {hotelLocations.length==0?
-                      <Loader2Icon color="orange"  style={{ animation: "spin 1s linear infinite" }}/>
-                      :null}
-                    </div>
-                  </div>
-                </div>
+    <aside className="min-w-0 space-y-3">
+      <div className="surface p-5">
+        <div className="flex items-start justify-between gap-4">
+          <div>
+            <p className="eyebrow mb-1">Route overview</p>
+            <h2 className="text-lg font-semibold text-gray-950">Map and nearby stays</h2>
+            <p className="mt-1 text-sm text-gray-500">
+              {hotelLocations.length === 0
+                ? "Searching for stays near your route"
+                : `${hotelLocations.length} nearby ${hotelLocations.length === 1 ? "stay" : "stays"} found`}
+            </p>
+          </div>
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-rose-50">
+            {hotelLocations.length === 0 ? (
+              <Loader2 className="h-5 w-5 animate-spin text-rose-500" />
+            ) : (
+              <Building2 className="h-5 w-5 text-rose-500" />
+            )}
+          </div>
+        </div>
+      </div>
       {isLoaded ? (
+        <div className="surface overflow-hidden p-2">
         <GoogleMap mapContainerStyle={containerStyle} center={center} zoom={12}>
           {locations.map((position, idx) => (
             <Marker key={idx} position={position} />
@@ -198,8 +208,8 @@ export default function RouteMap() {
             <Polyline
               path={routePath}
               options={{
-                strokeColor: "orange",
-                strokeOpacity: 0.8,
+                strokeColor: "#ff385c",
+                strokeOpacity: 0.9,
                 strokeWeight: 4,
                 geodesic: true,
               }}
@@ -216,7 +226,7 @@ export default function RouteMap() {
                   </filter>
                 </defs>
                 <g filter="url(#shadow)">
-                  <rect x="2" y="0" width="18" height="9" rx="3" ry="3" fill="#ea3f0b"/>
+                  <rect x="2" y="0" width="18" height="9" rx="3" ry="3" fill="#ff385c"/>
                   <text x="11" y="6" text-anchor="middle" font-family="Arial, sans-serif" font-size="4" fill="white">
                     ₹${price}
                   </text>
@@ -239,9 +249,13 @@ export default function RouteMap() {
             );
           })}
         </GoogleMap>
+        </div>
       ) : (
-        <div>Loading Map...</div>
+        <div className="surface flex h-80 flex-col items-center justify-center gap-3 text-sm text-gray-500">
+          <MapPin className="h-6 w-6 text-rose-500" />
+          Loading map…
+        </div>
       )}
-    </div>
+    </aside>
   );
 }

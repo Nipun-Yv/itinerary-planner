@@ -2,8 +2,8 @@ import { PrismaClient } from '@prisma/client';
 import { notFound } from 'next/navigation';
 import Image from 'next/image';
 import Link from 'next/link';
-import { Star, MapPin, Wifi, Car, Coffee, Dumbbell, Users, ArrowLeft, Heart, Share, Calendar, Clock, Shield } from 'lucide-react';
-import HotelImageSlider from '@/components/HotelImageSlider';
+import type { ReactElement } from 'react';
+import { Star, MapPin, Wifi, Car, Coffee, Dumbbell, Users, ArrowLeft, Heart, Share, Calendar, Clock, Shield, ImageIcon, CircleCheck } from 'lucide-react';
 import BookingSidebar from '@/components/BookingSidebar';
 
 // Create a global Prisma instance to avoid multiple connections
@@ -37,9 +37,9 @@ interface Hotel {
 }
 
 interface PageProps {
-  params: {
+  params: Promise<{
     hotelId: string;
-  };
+  }>;
 }
 
 async function getHotel(hotelId: string): Promise<Hotel | null> {
@@ -71,7 +71,8 @@ async function getHotel(hotelId: string): Promise<Hotel | null> {
 }
 
 export default async function HotelDetailsPage({ params }: PageProps) {
-  const hotel = await getHotel(params.hotelId);
+  const { hotelId } = await params;
+  const hotel = await getHotel(hotelId);
 
   if (!hotel) {
     notFound();
@@ -96,29 +97,23 @@ export default async function HotelDetailsPage({ params }: PageProps) {
   const starRating: number = hotel.star_rating || 0;
   const userRating: number = parseFloat(hotel.user_rating?.toString() || '0') || 0;
 
-  // Create Google Maps embed URL
-  const createMapUrl = (lat: number, lng: number, hotelName: string): string => {
-    const encodedName = encodeURIComponent(hotelName);
-    return `https://www.google.com/maps/embed/v1/place?key=${process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY || 'YOUR_API_KEY'}&q=${lat},${lng}&zoom=15&maptype=roadmap`;
-  };
-
   return (
-    <main className="min-h-screen bg-gradient-to-br from-orange-50 via-white to-orange-50">
+    <main className="page-shell min-h-screen">
       {/* Header Navigation */}
-      <nav className="sticky top-0 z-50 bg-white/95 backdrop-blur-lg border-b border-orange-100 shadow-sm">
-        <div className="max-w-7xl mx-auto px-6 py-4">
+      <nav className="sticky top-0 z-50 border-b border-gray-200 bg-white/95 backdrop-blur-lg">
+        <div className="page-container py-4">
           <div className="flex justify-between items-center">
-            <Link href="/hotels" className="flex items-center gap-2 text-orange-600 hover:text-orange-700 transition-colors group">
+            <Link href="/hotels" className="group flex items-center gap-2 font-medium text-gray-800 transition-colors hover:text-gray-950">
               <ArrowLeft className="w-5 h-5 group-hover:-translate-x-1 transition-transform" />
               <span className="font-semibold">Back to Hotels</span>
             </Link>
             
             <div className="flex items-center gap-2">
-              <button className="flex items-center gap-2 px-4 py-2 text-gray-600 hover:text-orange-600 transition-colors rounded-xl hover:bg-orange-50 group">
+              <button className="secondary-button group flex items-center gap-2">
                 <Share className="w-4 h-4 group-hover:scale-110 transition-transform" />
                 <span className="hidden sm:inline font-medium">Share</span>
               </button>
-              <button className="flex items-center gap-2 px-4 py-2 text-gray-600 hover:text-red-500 transition-colors rounded-xl hover:bg-red-50 group">
+              <button className="secondary-button group flex items-center gap-2">
                 <Heart className="w-4 h-4 group-hover:scale-110 transition-transform" />
                 <span className="hidden sm:inline font-medium">Save</span>
               </button>
@@ -127,21 +122,22 @@ export default async function HotelDetailsPage({ params }: PageProps) {
         </div>
       </nav>
 
-      <div className="max-w-7xl mx-auto px-6 py-8">
+      <div className="page-container py-8 sm:py-10">
         {/* Hotel Title Section */}
-        <div className="mb-8 border-b-[0.5] border-orange-500">
+        <div className="mb-8 border-b border-gray-200">
           <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4 mb-6">
             <div className="flex-1">
-              <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4 leading-tight">{hotel.name}</h1>
+              <p className="eyebrow mb-2">Hotel stay</p>
+              <h1 className="mb-4 text-3xl font-semibold leading-tight tracking-tight text-gray-950 md:text-5xl">{hotel.name}</h1>
               
               <div className="flex flex-wrap items-center gap-6 text-sm mb-4">
                 {/* Star Rating */}
-                <div className="flex items-center gap-2 bg-white rounded-full px-4 py-2 shadow-sm border border-orange-100">
+                <div className="filter-chip flex items-center gap-2">
                   <div className="flex items-center gap-1">
                     {[...Array(5)].map((_, i) => (
                       <Star 
                         key={i} 
-                        className={`w-4 h-4 ${i < starRating ? 'fill-orange-400 text-orange-400' : 'text-gray-300'}`} 
+                        className={`w-4 h-4 ${i < starRating ? 'fill-gray-950 text-gray-950' : 'text-gray-300'}`}
                       />
                     ))}
                   </div>
@@ -150,8 +146,8 @@ export default async function HotelDetailsPage({ params }: PageProps) {
 
                 {/* User Rating */}
                 {userRating > 0 && (
-                  <div className="flex items-center gap-2 bg-white rounded-full px-4 py-2 shadow-sm border border-orange-100">
-                    <div className="bg-gradient-to-r from-orange-500 to-orange-600 text-white px-3 py-1 rounded-full text-sm font-bold">
+                  <div className="filter-chip flex items-center gap-2">
+                    <div className="rounded-full bg-gray-950 px-3 py-1 text-sm font-bold text-white">
                       {userRating}
                     </div>
                     <span className="font-semibold text-gray-700">Guest Rating</span>
@@ -162,7 +158,7 @@ export default async function HotelDetailsPage({ params }: PageProps) {
               {/* Location */}
               {hotel.locations && (
                 <div className="flex items-center gap-2 text-gray-600 mb-2">
-                  <MapPin className="w-5 h-5 text-orange-500" />
+                  <MapPin className="w-5 h-5 text-rose-500" />
                   <span className="font-medium">{hotel.locations.name}, {hotel.locations.state}</span>
                 </div>
               )}
@@ -174,17 +170,17 @@ export default async function HotelDetailsPage({ params }: PageProps) {
 
             {/* Quick Actions */}
             <div className="flex flex-col sm:flex-row lg:flex-col gap-3 lg:w-48">
-              <div className="bg-white rounded-2xl p-4 shadow-sm border border-orange-100">
+              <div className="surface p-4">
                 <div className="text-center">
-                  <div className="text-3xl font-bold text-orange-600">₹{hotel.price?.toLocaleString()}</div>
+                  <div className="text-3xl font-semibold text-gray-950">₹{hotel.price?.toLocaleString()}</div>
                   <div className="text-sm text-gray-500">per night</div>
                 </div>
               </div>
               <div className="flex sm:flex-col gap-2">
-                <button className="flex-1 bg-orange-600 text-white px-4 py-3 rounded-xl font-semibold hover:bg-orange-700 transition-colors shadow-sm">
+                <button className="primary-button flex-1">
                   Book Now
                 </button>
-                <button className="flex-1 border-2 border-orange-600 text-orange-600 px-4 py-3 rounded-xl font-semibold hover:bg-orange-50 transition-colors">
+                <button className="secondary-button flex-1">
                   Check Availability
                 </button>
               </div>
@@ -197,7 +193,7 @@ export default async function HotelDetailsPage({ params }: PageProps) {
           {allImages.length > 0 ? (
             <div className="grid grid-cols-1 lg:grid-cols-4 gap-4 h-96 lg:h-[500px]">
               {/* Main Image */}
-              <div className="lg:col-span-2 lg:row-span-2 relative overflow-hidden rounded-2xl shadow-lg">
+              <div className="lg:col-span-2 lg:row-span-2 relative overflow-hidden rounded-2xl bg-gray-200">
                 <Image
                   src={allImages[0]}
                   alt={`${hotel.name} - Main View`}
@@ -211,7 +207,7 @@ export default async function HotelDetailsPage({ params }: PageProps) {
               
               {/* Side Images */}
               {allImages.slice(1, 5).map((image, index) => (
-                <div key={index} className="relative overflow-hidden rounded-2xl shadow-lg">
+                <div key={index} className="relative overflow-hidden rounded-2xl bg-gray-200">
                   <Image
                     src={image}
                     alt={`${hotel.name} - View ${index + 2}`}
@@ -225,7 +221,7 @@ export default async function HotelDetailsPage({ params }: PageProps) {
               
               {/* Show More Button */}
               {allImages.length > 5 && (
-                <div className="relative overflow-hidden rounded-2xl shadow-lg">
+                <div className="relative overflow-hidden rounded-2xl bg-gray-200">
                   <Image
                     src={allImages[5]}
                     alt={`${hotel.name} - View 6`}
@@ -234,7 +230,7 @@ export default async function HotelDetailsPage({ params }: PageProps) {
                     sizes="(max-width: 768px) 100vw, (max-width: 1200px) 25vw, 25vw"
                   />
                   <div className="absolute inset-0 bg-black/60 flex items-center justify-center">
-                    <button className="text-white font-semibold text-lg hover:text-orange-200 transition-colors">
+                    <button className="text-white font-semibold text-lg hover:text-gray-200 transition-colors">
                       +{allImages.length - 5} More Photos
                     </button>
                   </div>
@@ -242,10 +238,10 @@ export default async function HotelDetailsPage({ params }: PageProps) {
               )}
             </div>
           ) : (
-            <div className="h-96 bg-gradient-to-r from-orange-100 to-orange-200 rounded-2xl flex items-center justify-center">
+            <div className="flex h-96 items-center justify-center rounded-2xl bg-gray-100">
               <div className="text-center text-gray-600">
-                <div className="w-16 h-16 bg-orange-300 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <Image className="w-8 h-8" />
+                <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-white">
+                  <ImageIcon className="w-8 h-8 text-gray-500" />
                 </div>
                 <p className="text-lg font-medium">No images available</p>
               </div>
@@ -258,10 +254,10 @@ export default async function HotelDetailsPage({ params }: PageProps) {
           <div className="lg:col-span-2 space-y-10">
             {/* Hotel Description */}
             {hotel.description && (
-              <section className="bg-white rounded-2xl p-8 shadow-sm border border-orange-100">
+              <section className="surface p-6 sm:p-8">
                 <h2 className="text-2xl font-bold text-gray-900 mb-6 flex items-center gap-3">
-                  <div className="w-8 h-8 bg-orange-100 rounded-lg flex items-center justify-center">
-                    <Shield className="w-4 h-4 text-orange-600" />
+                  <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-rose-50">
+                    <Shield className="w-4 h-4 text-rose-500" />
                   </div>
                   About This Hotel
                 </h2>
@@ -271,10 +267,10 @@ export default async function HotelDetailsPage({ params }: PageProps) {
 
             {/* Room Description */}
             {hotel.room_description && (
-              <section className="bg-white rounded-2xl p-8 shadow-sm border border-orange-100">
+              <section className="surface p-6 sm:p-8">
                 <h2 className="text-2xl font-bold text-gray-900 mb-6 flex items-center gap-3">
-                  <div className="w-8 h-8 bg-orange-100 rounded-lg flex items-center justify-center">
-                    <Calendar className="w-4 h-4 text-orange-600" />
+                  <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-rose-50">
+                    <Calendar className="w-4 h-4 text-rose-500" />
                   </div>
                   Room Details
                 </h2>
@@ -284,16 +280,16 @@ export default async function HotelDetailsPage({ params }: PageProps) {
 
             {/* Amenities */}
             {amenities.length > 0 && (
-              <section className="bg-white rounded-2xl p-8 shadow-sm border border-orange-100">
+              <section className="surface p-6 sm:p-8">
                 <h2 className="text-2xl font-bold text-gray-900 mb-6 flex items-center gap-3">
-                  <div className="w-8 h-8 bg-orange-100 rounded-lg flex items-center justify-center">
-                    <Clock className="w-4 h-4 text-orange-600" />
+                  <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-rose-50">
+                    <Clock className="w-4 h-4 text-rose-500" />
                   </div>
                   Amenities & Services
                 </h2>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   {amenities.map((amenity, index) => (
-                    <div key={index} className="flex items-center gap-4 p-4 rounded-xl hover:bg-orange-50 transition-colors border border-gray-100">
+                    <div key={index} className="flex items-center gap-4 rounded-xl border border-gray-200 p-4 transition-colors hover:bg-gray-50">
                       <div className="flex-shrink-0">
                         {getAmenityIcon(amenity)}
                       </div>
@@ -306,20 +302,20 @@ export default async function HotelDetailsPage({ params }: PageProps) {
 
             {/* Location with Interactive Map */}
             {(hotel.latitude && hotel.longitude) && (
-              <section className="bg-white rounded-2xl p-8 shadow-sm border border-orange-100">
+              <section className="surface p-6 sm:p-8">
                 <h2 className="text-2xl font-bold text-gray-900 mb-6 flex items-center gap-3">
-                  <div className="w-8 h-8 bg-orange-100 rounded-lg flex items-center justify-center">
-                    <MapPin className="w-4 h-4 text-orange-600" />
+                  <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-rose-50">
+                    <MapPin className="w-4 h-4 text-rose-500" />
                   </div>
                   Location & Map
                 </h2>
                 <div className="space-y-4">
-                  <div className="flex items-center gap-4 p-4 bg-orange-50 rounded-xl">
-                    <MapPin className="w-5 h-5 text-orange-600" />
+                  <div className="flex items-center gap-4 rounded-xl bg-gray-50 p-4">
+                    <MapPin className="w-5 h-5 text-rose-500" />
                     <div>
                       <p className="font-medium text-gray-900">{hotel.address}</p>
                       <p className="text-sm text-gray-600">
-                        Coordinates: {typeof hotel.latitude === 'number' ? hotel.latitude.toFixed(6) : hotel.latitude?.toString()}, {typeof hotel.longitude === 'number' ? hotel.longitude.toFixed(6) : hotel.longitude?.toString()}
+                        Coordinates: {hotel.latitude.toFixed(6)}, {hotel.longitude.toFixed(6)}
                       </p>
                     </div>
                   </div>
@@ -342,7 +338,7 @@ export default async function HotelDetailsPage({ params }: PageProps) {
                       href={`https://www.google.com/maps/dir/?api=1&destination=${hotel.latitude},${hotel.longitude}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center gap-2 px-4 py-2 bg-orange-600 text-white rounded-lg hover:bg-orange-700 transition-colors"
+                      className="primary-button flex items-center gap-2"
                     >
                       <MapPin className="w-4 h-4" />
                       Get Directions
@@ -351,7 +347,7 @@ export default async function HotelDetailsPage({ params }: PageProps) {
                       href={`https://www.google.com/maps/search/?api=1&query=${hotel.latitude},${hotel.longitude}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center gap-2 px-4 py-2 border border-orange-600 text-orange-600 rounded-lg hover:bg-orange-50 transition-colors"
+                      className="secondary-button flex items-center gap-2"
                     >
                       <MapPin className="w-4 h-4" />
                       View on Google Maps
@@ -377,21 +373,20 @@ export default async function HotelDetailsPage({ params }: PageProps) {
   );
 }
 
-// Enhanced helper function to get amenity icons
-function getAmenityIcon(amenity: string): JSX.Element {
+function getAmenityIcon(amenity: string): ReactElement {
   const amenityLower = amenity.toLowerCase();
   
   if (amenityLower.includes('wifi') || amenityLower.includes('internet')) {
-    return <div className="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center"><Wifi className="w-5 h-5 text-blue-600" /></div>;
+    return <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-gray-100"><Wifi className="h-5 w-5 text-gray-700" /></div>;
   } else if (amenityLower.includes('parking') || amenityLower.includes('car')) {
-    return <div className="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center"><Car className="w-5 h-5 text-green-600" /></div>;
+    return <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-gray-100"><Car className="h-5 w-5 text-gray-700" /></div>;
   } else if (amenityLower.includes('coffee') || amenityLower.includes('breakfast')) {
-    return <div className="w-10 h-10 bg-amber-100 rounded-lg flex items-center justify-center"><Coffee className="w-5 h-5 text-amber-600" /></div>;
+    return <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-gray-100"><Coffee className="h-5 w-5 text-gray-700" /></div>;
   } else if (amenityLower.includes('gym') || amenityLower.includes('fitness')) {
-    return <div className="w-10 h-10 bg-red-100 rounded-lg flex items-center justify-center"><Dumbbell className="w-5 h-5 text-red-600" /></div>;
+    return <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-gray-100"><Dumbbell className="h-5 w-5 text-gray-700" /></div>;
   } else if (amenityLower.includes('pool') || amenityLower.includes('spa')) {
-    return <div className="w-10 h-10 bg-cyan-100 rounded-lg flex items-center justify-center"><Users className="w-5 h-5 text-cyan-600" /></div>;
+    return <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-gray-100"><Users className="h-5 w-5 text-gray-700" /></div>;
   } else {
-    return <div className="w-10 h-10 bg-orange-100 rounded-lg flex items-center justify-center"><div className="w-5 h-5 bg-orange-500 rounded-full" /></div>;
+    return <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-gray-100"><CircleCheck className="h-5 w-5 text-gray-700" /></div>;
   }
 }

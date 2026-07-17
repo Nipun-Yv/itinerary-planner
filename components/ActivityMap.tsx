@@ -1,13 +1,14 @@
 import { useMap } from '@/contexts/MapContext';
-import { Activity, Attraction } from '@prisma/client';
+import { Activity } from '@prisma/client';
 import { GoogleMap, Marker } from '@react-google-maps/api';
-import React from 'react'
+import { AlertCircle, Loader2 } from 'lucide-react';
+import React from 'react';
 const containerStyle: React.CSSProperties = {
   width: "100%",
   height: "100%",
-  zIndex:0
+  zIndex: 0,
 };
-function getRoundedBoxIcon(name:string,count:number, width = 60, height = 20, radius = 4, bgColor = "#fa8f55", textColor = '#FFFFFF') {
+function getRoundedBoxIcon(name:string,count:number, width = 76, height = 30, radius = 15, bgColor = "#222222", textColor = '#FFFFFF') {
   return {
     url: 'data:image/svg+xml;utf-8,' +
       encodeURIComponent(
@@ -23,11 +24,11 @@ function getRoundedBoxIcon(name:string,count:number, width = 60, height = 20, ra
           />
           <text
             x="50%"
-            y="30%"
+            y="38%"
             text-anchor="middle"
             fill="${textColor}"
             font-family="Arial"
-            font-size="6"
+            font-size="8"
             font-weight="bold"
             alignment-baseline="middle"
           >
@@ -35,12 +36,12 @@ function getRoundedBoxIcon(name:string,count:number, width = 60, height = 20, ra
           </text>
         <text
             x="50%"
-            y="70%"
+            y="68%"
             text-anchor="middle"
-            fill="#fed7aa"
+            fill="#dddddd"
             font-family="Arial"
             font-weight="200"
-            font-size="6"
+            font-size="7"
             alignment-baseline="middle"
           >
             ${count} activities
@@ -51,9 +52,9 @@ function getRoundedBoxIcon(name:string,count:number, width = 60, height = 20, ra
   };
 }
 
-const ActivityMap = ({activities}:{activities:(Activity & {attractionName:string,attractionImageUrl:string})[]}) => {
+const ActivityMap = ({activities}:{activities:(Activity & {attractionName?:string,attractionImageUrl?:string | null})[]}) => {
     const locations=activities.map((activity)=>({lat:activity.latitude as number,lng:activity.longitude as number,
-        imageUrl:activity.attractionImageUrl,name:activity.attractionName,attractionId:activity.attractionId}))
+        imageUrl:activity.attractionImageUrl,name:activity.attractionName || "Attraction",attractionId:activity.attractionId}))
 
     const sum = locations.reduce(
     (accumulator, current) => ({
@@ -71,16 +72,25 @@ const ActivityMap = ({activities}:{activities:(Activity & {attractionName:string
         }
       : { lat: 28.597040011417835, lng: 77.23768806238938 };
   const { isLoaded, loadError } = useMap();
-  if (loadError) return <div>Error loading map</div>;
+  if (loadError) {
+    return (
+      <div className="flex h-full min-h-72 w-full flex-col items-center justify-center gap-2 rounded-2xl bg-[#f7f7f7] text-sm text-[#6a6a6a]">
+        <AlertCircle className="h-6 w-6" aria-hidden="true" />
+        <span>Error loading map</span>
+      </div>
+    );
+  }
+
   return (
-    <div className="h-full w-full rounded-xl bg-gray-200 flex items-center justify-center">
+    <div className="flex h-full min-h-72 w-full items-center justify-center overflow-hidden rounded-2xl bg-[#f7f7f7]">
         {isLoaded ? (
-        <GoogleMap mapContainerStyle={containerStyle}  zoom={12} center={center} options={{mapId:"ad42606e9487d04c"}} >
+        <GoogleMap
+          mapContainerStyle={containerStyle}
+          zoom={12}
+          center={center}
+          options={{ mapId: "ad42606e9487d04c" }}
+        >
           {locations.map((position, idx) => {
-            console.log(position.lat,position.lng)
-            if(position.name=="Connaught Place"){
-                console.log(position.lat)
-            }
             return (
               <Marker
                 key={position.attractionId+idx.toString()}
@@ -95,10 +105,13 @@ const ActivityMap = ({activities}:{activities:(Activity & {attractionName:string
             />
         </GoogleMap>
       ) : (
-        <div>Loading Map...</div>
+        <div className="flex items-center gap-2 text-sm font-medium text-[#6a6a6a]">
+          <Loader2 className="h-5 w-5 animate-spin" aria-hidden="true" />
+          Loading map...
+        </div>
       )}
     </div>
-  )
-}
+  );
+};
 
 export default ActivityMap

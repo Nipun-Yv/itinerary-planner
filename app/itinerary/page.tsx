@@ -5,26 +5,16 @@ import { useEffect, useState } from "react";
 import { Activity } from "@/types/Activity";
 import axios from "axios";
 import { redirect } from "next/navigation";
-import {
-  CalendarDays,
-  Check,
-  Filter,
-  Loader2Icon,
-  MapPin,
-  Plus,
-} from "lucide-react";
+import { CalendarDays, Loader2 } from "lucide-react";
 import RouteMap from "@/components/RouteMap";
-import { StreamingContextProvider } from "@/contexts/StreamingContext";
 import { HotelCarousel } from "@/components/HotelCarousel";
 import { useHotelContext } from "@/contexts/HotelContext";
 import { useAutoScroll } from "@/hooks/useAutoScroll";
 import ItineraryLoadingBar from "@/components/ItineraryLoadingBar";
 import ActivityNameList from "@/components/ActivityNameList";
-import { useSearchParams } from "next/navigation";
-const ItineraryPage = () => {
-  const searchParams = useSearchParams();
-  const date = searchParams.get("date"); 
+import SiteHeader from "@/components/SiteHeader";
 
+const ItineraryPage = () => {
   const [selectedActivities, setSelectedActivities] = useState<Activity[]>([]);
   const { hotels } = useHotelContext();
   const carouselRef = useAutoScroll(hotels);
@@ -65,61 +55,55 @@ const ItineraryPage = () => {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-orange-50 to-amber-50 flex items-center justify-center">
-        <div className="text-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-orange-500 mx-auto mb-4"></div>
-          <p className="text-orange-600">Loading itinerary...</p>
+      <div className="page-shell flex min-h-screen items-center justify-center">
+        <div className="surface flex items-center gap-3 px-5 py-4 text-sm font-medium text-gray-700">
+          <Loader2 className="h-5 w-5 animate-spin text-rose-500" />
+          <span>Loading your itinerary…</span>
         </div>
       </div>
     );
   }
 
   return (
-
-      <div className="w-full h-screen bg-gray-50">
-        <div className="h-full p-6">
-          <div className="min-h-screen bg-gradient-to-br from-orange-50 to-white p-4">
-            <div className="max-w-7xl mx-auto">
-
-              <div className="bg-white rounded-xl shadow-lg border border-orange-100 p-6 mb-6 backdrop-blur-sm">
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center space-x-4">
-                    <div className="w-12 h-12 bg-gradient-to-br from-orange-400 to-orange-500 rounded-xl flex items-center justify-center shadow-lg">
-                      <CalendarDays className="w-6 h-6 text-white" />
-                    </div>
-                    <div>
-                      <h1 className="text-2xl font-bold text-gray-900">
-                        Trip Calendar
-                      </h1>
-                      <p className="text-orange-600">
-                        View your travel itinerary
-                      </p>
-                    </div>
-                  </div>
-                  <div className="flex items-center space-x-3"></div>
-                </div>
-              </div>
-
-              {/* Stats */}
-              <div className="gap-4 mb-6 h-[210px] flex">
-                <ItineraryLoadingBar count={selectedActivities.length} />
-                <ActivityNameList
-                  locationName={locationName}
-                  selectedActivities={selectedActivities}
-                />
-              </div>
-              <div className="flex w-full gap-2">
-                <TripCalendar />
-                <RouteMap />
-              </div>
-
-              <div ref={carouselRef}>
-                <HotelCarousel hotels={hotels} />
-              </div>
-            </div>
+    <div className="page-shell min-h-screen">
+      <SiteHeader />
+      <main className="py-8 sm:py-12">
+        <div className="page-container">
+        <header className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p className="eyebrow mb-2">Your journey</p>
+            <h1 className="text-3xl font-semibold tracking-tight text-gray-950 sm:text-4xl">
+              Trip itinerary
+            </h1>
+            <p className="mt-2 max-w-2xl text-gray-600">
+              Your schedule, route, and nearby stays in one place.
+            </p>
           </div>
+          <div className="filter-chip flex w-fit items-center gap-2">
+            <CalendarDays className="h-4 w-4 text-rose-500" />
+            Live itinerary
+          </div>
+        </header>
+
+        <section className="mb-6 grid gap-4 lg:grid-cols-[1.2fr_0.8fr]">
+          <ItineraryLoadingBar count={selectedActivities.length} />
+          <ActivityNameList
+            locationName={locationName}
+            selectedActivities={selectedActivities}
+          />
+        </section>
+
+        <section className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_360px]">
+          <TripCalendar />
+          <RouteMap />
+        </section>
+
+        <section ref={carouselRef} className="mt-10">
+          <HotelCarousel hotels={hotels} />
+        </section>
         </div>
-      </div>
+      </main>
+    </div>
   );
 };
 

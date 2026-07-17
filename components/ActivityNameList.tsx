@@ -1,42 +1,41 @@
 import { Activity } from "@/types/Activity";
 import { MapPin } from "lucide-react";
-import React from "react";
 
 const ActivityNameList = ({
   locationName,
   selectedActivities,
 }: {
-  locationName: string|null;
+  locationName: string | null;
   selectedActivities: Activity[];
 }) => {
   return (
-    <div className="w-[50%] bg-white rounded-xl p-6 border border-orange-100 shadow-lg hover:shadow-xl transition-shadow max-w-lg h-full overflow-hidden flex flex-col">
-      <div className="flex items-center justify-between mb-4">
+    <div className="surface flex h-full flex-col overflow-hidden p-6">
+      <div className="mb-4 flex items-center justify-between">
         <div>
-          <p className="text-sm text-orange-600 font-medium">Trip to</p>
-          <p className="text-2xl font-bold text-gray-900">
+          <p className="text-sm font-medium text-[#6a6a6a]">Trip to</p>
+          <p className="text-2xl font-semibold text-[#222222]">
             {locationName || "Loading..."}
           </p>
         </div>
-        <div className="w-10 h-10 bg-orange-100 rounded-lg flex items-center justify-center">
-          <MapPin className="w-5 h-5 text-orange-600" />
+        <div className="grid size-10 place-items-center rounded-full bg-[#f7f7f7]">
+          <MapPin className="size-5 text-primary" aria-hidden="true" />
         </div>
       </div>
 
-      <div className="flex-1 overflow-y-auto scrollbar-thin scrollbar-thumb-orange-200">
+      <div className="flex-1 overflow-y-auto">
         {selectedActivities.length > 0 ? (
-          <ul className="space-y-2 pr-2">
+          <ul className="space-y-2 pr-1">
             {selectedActivities.map((activity) => (
               <li
                 key={activity.id}
-                className="bg-orange-50 text-orange-700 rounded-md px-3 py-2 text-sm font-medium transition-colors hover:bg-orange-100 hover:text-orange-800"
+                className="rounded-xl border border-[#dddddd] px-3 py-2 text-sm font-medium text-[#222222]"
               >
                 {activity.name}
               </li>
             ))}
           </ul>
         ) : (
-          <div className="flex items-center justify-center h-full text-gray-400 text-sm">
+          <div className="flex h-full items-center justify-center text-sm text-[#6a6a6a]">
             No activities selected yet
           </div>
         )}

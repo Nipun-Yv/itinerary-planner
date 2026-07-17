@@ -129,15 +129,15 @@ const useStreaming = () => {
   ): string => {
     switch (activityType) {
       case "adventure":
-        return "#ea580c";
+        return "#ff385c";
       case "tourist attraction":
-        return "#fb923c";
+        return "#ff5a74";
       case "rest":
-        return "white";
+        return "#5f6368";
       case "commute":
-        return "#fdba74";
+        return "#717171";
       default:
-        return "#fed7aa";
+        return "#dddddd";
     }
   };
   useEffect(() => {

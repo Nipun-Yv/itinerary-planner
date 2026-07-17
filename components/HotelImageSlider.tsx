@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import Image from 'next/image';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { ChevronLeft, ChevronRight, ImageIcon } from 'lucide-react';
 
 interface HotelImageSliderProps {
   images: string[];
@@ -28,7 +28,7 @@ export default function HotelImageSlider({
   return (
     <div className={className}>
       {images.length > 0 ? (
-        <div className="relative rounded-xl overflow-hidden">
+        <div className="relative overflow-hidden rounded-2xl">
           {/* Main image display */}
           <div className="relative h-64 md:h-80 lg:h-96 bg-gray-200">
             <Image
@@ -43,7 +43,7 @@ export default function HotelImageSlider({
               <>
                 <button
                   onClick={prevImage}
-                  className="absolute left-4 top-1/2 -translate-y-1/2 bg-white/80 hover:bg-white rounded-full p-2 shadow-lg transition-all duration-200 hover:scale-110"
+                  className="absolute left-4 top-1/2 -translate-y-1/2 rounded-full border border-gray-200 bg-white/90 p-2 shadow-sm transition hover:bg-white"
                   aria-label="Previous image"
                 >
                   <ChevronLeft className="w-5 h-5 text-gray-700" />
@@ -51,7 +51,7 @@ export default function HotelImageSlider({
                 
                 <button
                   onClick={nextImage}
-                  className="absolute right-4 top-1/2 -translate-y-1/2 bg-white/80 hover:bg-white rounded-full p-2 shadow-lg transition-all duration-200 hover:scale-110"
+                  className="absolute right-4 top-1/2 -translate-y-1/2 rounded-full border border-gray-200 bg-white/90 p-2 shadow-sm transition hover:bg-white"
                   aria-label="Next image"
                 >
                   <ChevronRight className="w-5 h-5 text-gray-700" />
@@ -76,7 +76,7 @@ export default function HotelImageSlider({
                   onClick={() => setCurrentImageIndex(index)}
                   className={`relative flex-shrink-0 w-16 h-16 rounded-lg overflow-hidden border-2 transition-all duration-200 ${
                     index === currentImageIndex 
-                      ? 'border-blue-500 scale-105' 
+                      ? 'border-gray-950'
                       : 'border-gray-300 hover:border-gray-400'
                   }`}
                 >
@@ -92,9 +92,9 @@ export default function HotelImageSlider({
           )}
         </div>
       ) : (
-        <div className="bg-gradient-to-br from-orange-100 to-orange-200 rounded-xl h-64 flex items-center justify-center">
-          <div className="text-center text-orange-600">
-            <div className="text-4xl mb-2">🏨</div>
+        <div className="flex h-64 items-center justify-center rounded-2xl bg-gray-100">
+          <div className="text-center text-gray-600">
+            <ImageIcon className="mx-auto mb-3 h-9 w-9" />
             <p className="font-medium">No images available</p>
           </div>
         </div>

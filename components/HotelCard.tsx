@@ -3,56 +3,53 @@ import { Star } from "lucide-react";
 import Link from "next/link";
 
 export const HotelCard = ({ hotel }: { hotel: Hotel }) => (
-
-  <div className="flex-shrink-0 w-80 bg-white rounded-2xl shadow-xl border border-orange-100 mx-4 overflow-hidden transform transition-all hover:scale-[1.02] hover:shadow-2xl">
+  <article className="mx-4 w-80 shrink-0 overflow-hidden rounded-2xl border border-[#dddddd] bg-white shadow-[0_2px_12px_rgba(0,0,0,0.06)] transition hover:shadow-md">
     <Link href={`/hotels/${hotel.id}`}>
-    <div className="h-48 relative overflow-hidden">
-      {hotel.hotel_image_urls && (
-        <img
-          src={hotel.hotel_image_urls.split(';')[0]}
-          alt={hotel.name}
-          className="w-full h-full object-cover"
-        />
-      )}
-      <div className="absolute bottom-3 right-3 bg-gradient-to-r from-amber-500 to-orange-600 text-white text-xs font-bold px-3 py-1 rounded-full">
-        ₹{hotel.price.toLocaleString()}/night
-      </div>
-    </div>
-    
-
-    <div className="p-5">
-      <div className="flex justify-between items-start">
-        <h3 className="font-bold text-lg text-gray-900 truncate mr-2">{hotel.name}</h3>
-        <div className="flex items-center bg-amber-50 px-2 py-1 rounded-full">
-          <Star className="w-4 h-4 fill-amber-400 text-amber-400" />
-          <span className="text-amber-700 font-bold ml-1">{hotel.user_rating}</span>
+      <div className="relative h-48 overflow-hidden bg-[#f7f7f7]">
+        {hotel.hotel_image_urls && (
+          <img
+            src={hotel.hotel_image_urls.split(";")[0]}
+            alt={hotel.name}
+            className="h-full w-full object-cover"
+          />
+        )}
+        <div className="absolute bottom-3 right-3 rounded-full bg-white px-3 py-1 text-xs font-semibold text-[#222222] shadow-sm">
+          ₹{hotel.price.toLocaleString()} / night
         </div>
       </div>
-      
-      {/* Star Rating */}
-      <div className="flex mt-2">
-        {[...Array(5)].map((_, i) => (
-          <Star
-            key={i}
-            className={`w-4 h-4 ${i < hotel.star_rating ? 'fill-amber-400 text-amber-400' : 'text-gray-300'}`}
-          />
-        ))}
-      </div>
-      
-      {/* Amenities Pill */}
-      {hotel.amenities_list && (
-        <div className="mt-3 flex flex-wrap gap-1">
-          {hotel.amenities_list.split(';').slice(0, 3).map((amenity, index) => (
-            <span
-              key={index}
-              className="text-xs bg-orange-50 text-orange-700 px-2 py-1 rounded-full"
-            >
-              {amenity.trim()}
-            </span>
+
+      <div className="p-5">
+        <div className="flex items-start justify-between gap-3">
+          <h3 className="truncate text-lg font-semibold text-[#222222]">{hotel.name}</h3>
+          <div className="flex shrink-0 items-center gap-1 rounded-full bg-[#f7f7f7] px-2 py-1 text-sm">
+            <Star className="size-4 fill-current text-[#222222]" aria-hidden="true" />
+            <span className="font-semibold text-[#222222]">{hotel.user_rating}</span>
+          </div>
+        </div>
+
+        <div className="mt-2 flex">
+          {[...Array(5)].map((_, i) => (
+            <Star
+              key={i}
+              className={`size-4 ${i < hotel.star_rating ? "fill-[#222222] text-[#222222]" : "text-[#dddddd]"}`}
+              aria-hidden="true"
+            />
           ))}
         </div>
-      )}
-    </div>
+
+        {hotel.amenities_list && (
+          <div className="mt-3 flex flex-wrap gap-1">
+            {hotel.amenities_list.split(";").slice(0, 3).map((amenity, index) => (
+              <span
+                key={index}
+                className="rounded-full bg-[#f7f7f7] px-2 py-1 text-xs font-medium text-[#6a6a6a]"
+              >
+                {amenity.trim()}
+              </span>
+            ))}
+          </div>
+        )}
+      </div>
     </Link>
-  </div>
+  </article>
 );

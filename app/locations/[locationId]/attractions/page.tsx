@@ -3,10 +3,30 @@
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
+import SiteHeader from '@/components/SiteHeader';
+import type { Attraction } from '@prisma/client';
+import {
+  ArrowLeft,
+  ArrowRight,
+  Castle,
+  Check,
+  Clock3,
+  FerrisWheel,
+  Landmark,
+  Loader2,
+  MapPin,
+  Mountain,
+  ShoppingBag,
+  Sparkles,
+  Star,
+  Trees,
+  Utensils,
+  WalletCards,
+} from 'lucide-react';
 
-export default function AttractionsPage({ params }) {
-  const [attractions, setAttractions] = useState([]);
-  const [selectedAttractions, setSelectedAttractions] = useState([]);
+export default function AttractionsPage({ params }: { params: any }) {
+  const [attractions, setAttractions] = useState<Attraction[]>([]);
+  const [selectedAttractions, setSelectedAttractions] = useState<Attraction[]>([]);
   const [loading, setLoading] = useState(true);
   const router = useRouter();
 
@@ -26,7 +46,7 @@ export default function AttractionsPage({ params }) {
     }
   };
 
-  const toggleAttraction = (attraction) => {
+  const toggleAttraction = (attraction: Attraction) => {
     setSelectedAttractions(prev => {
       const isSelected = prev.find(a => a.id === attraction.id);
       if (isSelected) {
@@ -47,185 +67,184 @@ export default function AttractionsPage({ params }) {
     router.push(`/locations/${params.locationId}/attractions/activities?attractions=${attractionIds}`);
   };
 
-  const getCategoryIcon = (category) => {
+  const getCategoryIcon = (category: string) => {
     const icons = {
-      temple: '🏛️',
-      museum: '🏛️',
-      adventure: '🏔️',
-      nature: '🌲',
-      cultural: '🎭',
-      historical: '🏰',
-      entertainment: '🎡',
-      shopping: '🛍️',
-      food: '🍽️'
+      temple: Landmark,
+      museum: Landmark,
+      adventure: Mountain,
+      nature: Trees,
+      cultural: Sparkles,
+      historical: Castle,
+      entertainment: FerrisWheel,
+      shopping: ShoppingBag,
+      food: Utensils,
     };
-    return icons[category.toLowerCase()] || '📍';
+    return icons[category.toLowerCase() as keyof typeof icons] || MapPin;
   };
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-orange-50 to-amber-50 flex items-center justify-center">
+      <div className="page-shell flex min-h-screen items-center justify-center">
         <div className="text-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-orange-500 mx-auto mb-4"></div>
-          <p className="text-orange-600">Loading attractions...</p>
+          <Loader2 className="mx-auto mb-4 h-9 w-9 animate-spin text-[#222222]" aria-hidden="true" />
+          <p className="text-sm font-medium text-[#6a6a6a]">Loading attractions...</p>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-orange-50 to-amber-50">
-      {/* Header */}
-      <div className="bg-white shadow-sm border-b border-orange-100">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-          <div className="flex items-center justify-between">
+    <div className="page-shell pb-32">
+      <SiteHeader />
+      <main className="border-b border-[#dddddd] bg-white">
+        <div className="page-container py-8 sm:py-10">
+          <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <h1 className="text-3xl font-bold text-gray-900">Choose Attractions</h1>
-              <p className="text-orange-600 mt-1">Select attractions you'd like to visit</p>
+              <span className="eyebrow">Build your experience</span>
+              <h1 className="mt-2 text-3xl font-semibold tracking-tight text-[#222222] sm:text-4xl">
+                Choose attractions
+              </h1>
+              <p className="mt-2 text-[#6a6a6a]">Select the places you would like to visit.</p>
             </div>
-            <Link 
-              href={`/locations`}
-              className="text-orange-600 hover:text-orange-700 font-medium"
-            >
-              ← Back to Location
+            <Link href="/locations" className="secondary-button inline-flex items-center gap-2 self-start sm:self-auto">
+              <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+              Back to locations
             </Link>
           </div>
         </div>
-      </div>
+      </main>
 
-      {/* Selected Attractions Counter */}
       {selectedAttractions.length > 0 && (
-        <div className="bg-orange-500 text-white py-3">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex items-center justify-between">
-              <span className="font-medium">
+        <div className="border-b border-[#dddddd] bg-[#f7f7f7]">
+          <div className="page-container flex flex-wrap items-center justify-between gap-3 py-3">
+              <span className="text-sm font-semibold text-[#222222]">
                 {selectedAttractions.length} attraction{selectedAttractions.length !== 1 ? 's' : ''} selected
               </span>
               <button
+                type="button"
                 onClick={proceedToActivities}
-                className="bg-white text-orange-500 px-6 py-2 rounded-lg font-semibold hover:bg-orange-50 transition-colors"
+                className="primary-button inline-flex items-center gap-2"
               >
-                View Activities →
+                View activities
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </button>
-            </div>
           </div>
         </div>
       )}
 
-      {/* Attractions Grid */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div className="page-container py-8">
         {attractions.length === 0 ? (
-          <div className="text-center py-12">
-            <div className="text-6xl mb-4">🏛️</div>
-            <h2 className="text-2xl font-semibold text-gray-700 mb-2">No attractions found</h2>
-            <p className="text-gray-500">Check back later for new attractions!</p>
+          <div className="surface py-16 text-center">
+            <Landmark className="mx-auto h-10 w-10 text-[#6a6a6a]" aria-hidden="true" />
+            <h2 className="mt-4 text-2xl font-semibold text-[#222222]">No attractions found</h2>
+            <p className="mt-2 text-[#6a6a6a]">Check back later for new attractions.</p>
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
             {attractions.map((attraction) => {
               const isSelected = selectedAttractions.find(a => a.id === attraction.id);
+              const CategoryIcon = getCategoryIcon(attraction.category);
               
               return (
-                <div
+                <button
+                  type="button"
                   key={attraction.id}
                   onClick={() => toggleAttraction(attraction)}
-                  className={`cursor-pointer rounded-xl shadow-sm border-2 transition-all duration-200 hover:shadow-lg hover:-translate-y-1 ${
-                    isSelected 
-                      ? 'border-orange-500 bg-orange-50 shadow-orange-100' 
-                      : 'border-gray-200 bg-white hover:border-orange-300'
+                  aria-pressed={Boolean(isSelected)}
+                  className={`group overflow-hidden rounded-2xl border bg-white text-left transition focus:outline-none focus-visible:ring-2 focus-visible:ring-[#222222] focus-visible:ring-offset-2 ${
+                    isSelected
+                      ? 'border-[#222222] shadow-md'
+                      : 'border-[#dddddd] hover:shadow-md'
                   }`}
                 >
-                  {/* Image */}
-                  <div className="relative h-48 rounded-t-xl overflow-hidden">
+                  <div className="relative aspect-[16/10] overflow-hidden bg-[#f7f7f7]">
                     {attraction.imageUrl ? (
                       <img 
                         src={attraction.imageUrl} 
                         alt={attraction.name}
-                        className="w-full h-full object-cover"
+                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                       />
                     ) : (
-                      <div className="w-full h-full bg-gradient-to-br from-orange-200 to-amber-200 flex items-center justify-center">
-                        <span className="text-6xl">
-                          {getCategoryIcon(attraction.category)}
-                        </span>
+                      <div className="flex h-full w-full items-center justify-center">
+                        <CategoryIcon className="h-12 w-12 text-[#6a6a6a]" aria-hidden="true" />
                       </div>
                     )}
                     
-                    {/* Selection Indicator */}
-                    <div className={`absolute top-3 right-3 w-6 h-6 rounded-full border-2 flex items-center justify-center transition-all ${
-                      isSelected 
-                        ? 'bg-orange-500 border-orange-500' 
-                        : 'bg-white border-gray-300'
+                    <div className={`absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full border shadow-sm transition ${
+                      isSelected
+                        ? 'border-[#222222] bg-[#222222] text-white'
+                        : 'border-[#dddddd] bg-white text-transparent'
                     }`}>
-                      {isSelected && <span className="text-white text-sm">✓</span>}
+                      <Check className="h-4 w-4" aria-hidden="true" />
                     </div>
                   </div>
 
-                  {/* Content */}
                   <div className="p-5">
-                    <div className="flex items-start justify-between mb-2">
-                      <h3 className="font-semibold text-lg text-gray-900 leading-tight">
+                    <div className="mb-2 flex items-start justify-between gap-3">
+                      <h2 className="text-lg font-semibold leading-tight text-[#222222]">
                         {attraction.name}
-                      </h3>
+                      </h2>
                       {attraction.rating && (
-                        <div className="flex items-center ml-2 flex-shrink-0">
-                          <span className="text-yellow-400">⭐</span>
-                          <span className="text-sm text-gray-600 ml-1">
-                            {attraction.rating}
-                          </span>
+                        <div className="flex shrink-0 items-center gap-1 text-sm text-[#222222]">
+                          <Star className="h-4 w-4 fill-current" aria-hidden="true" />
+                          <span>{attraction.rating}</span>
                         </div>
                       )}
                     </div>
 
                     {attraction.description && (
-                      <p className="text-gray-600 text-sm mb-3 line-clamp-2">
+                      <p className="mb-4 line-clamp-2 text-sm leading-5 text-[#6a6a6a]">
                         {attraction.description}
                       </p>
                     )}
 
-                    {/* Category Badge */}
-                    <div className="flex items-center justify-between">
-                      <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-orange-100 text-orange-800">
-                        {getCategoryIcon(attraction.category)} {attraction.category}
+                    <div className="flex flex-wrap items-center justify-between gap-3">
+                      <span className="filter-chip inline-flex items-center gap-1.5 capitalize">
+                        <CategoryIcon className="h-4 w-4" aria-hidden="true" />
+                        {attraction.category}
                       </span>
                       
-                      <div className="flex items-center space-x-3 text-sm text-gray-500">
+                      <div className="flex items-center gap-3 text-sm text-[#6a6a6a]">
                         {attraction.duration && (
-                          <span>⏱️ {attraction.duration}h</span>
+                          <span className="inline-flex items-center gap-1">
+                            <Clock3 className="h-4 w-4" aria-hidden="true" />
+                            {attraction.duration}h
+                          </span>
                         )}
                         {attraction.price && (
-                          <span>💰 ₹{attraction.price}</span>
+                          <span className="inline-flex items-center gap-1">
+                            <WalletCards className="h-4 w-4" aria-hidden="true" />
+                            ₹{attraction.price}
+                          </span>
                         )}
                       </div>
                     </div>
                   </div>
-                </div>
+                </button>
               );
             })}
           </div>
         )}
       </div>
 
-      {/* Bottom Action Bar */}
       {selectedAttractions.length > 0 && (
-        <div className="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 shadow-lg">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="font-medium text-gray-900">
+        <div className="fixed inset-x-0 bottom-0 z-20 border-t border-[#dddddd] bg-white/95 shadow-[0_-4px_18px_rgba(0,0,0,0.06)] backdrop-blur">
+          <div className="page-container flex items-center justify-between gap-5 py-4">
+              <div className="min-w-0">
+                <p className="font-semibold text-[#222222]">
                   {selectedAttractions.length} attraction{selectedAttractions.length !== 1 ? 's' : ''} selected
                 </p>
-                <p className="text-sm text-gray-500">
+                <p className="truncate text-sm text-[#6a6a6a]">
                   {selectedAttractions.map(a => a.name).join(', ')}
                 </p>
               </div>
               <button
+                type="button"
                 onClick={proceedToActivities}
-                className="bg-orange-500 hover:bg-orange-600 text-white px-8 py-3 rounded-lg font-semibold transition-colors shadow-sm"
+                className="primary-button shrink-0"
               >
                 Explore Activities
               </button>
-            </div>
           </div>
         </div>
       )}
